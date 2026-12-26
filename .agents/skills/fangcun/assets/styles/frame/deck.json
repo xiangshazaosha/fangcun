@@ -1,0 +1,228 @@
+{
+  "title": "光的尺度",
+  "homepage": "cover",
+  "logo": "brand/fangcun-logo.svg",
+  "brand": "方寸 FANGCUN",
+  "background": "none",
+  "model": "none",
+  "images": {
+    "hero": {
+      "src": "art/hero.png",
+      "alt": "斜射阳光切开赭色高墙，一位访客站在台阶上。",
+      "focus": [
+        71,
+        58
+      ]
+    },
+    "detail": {
+      "src": "art/detail.png",
+      "alt": "从室内仰视圆形天井，日光擦过粗糙的赭色墙面。",
+      "focus": [
+        22,
+        14
+      ]
+    }
+  },
+  "slides": [
+    {
+      "eyebrow": "空间随笔　/　A STUDY OF LIGHT",
+      "type": "cover",
+      "title": "光的尺度",
+      "subtitle": "走进一间想象中的美术馆。",
+      "image": "hero"
+    },
+    {
+      "eyebrow": "第一幕　/　THRESHOLD",
+      "type": "chapter",
+      "number": "01",
+      "title": "从暗处走进去",
+      "goal": "先别急着看向天井。借左边的暗墙，找到光线开始出现的地方。"
+    },
+    {
+      "eyebrow": "视线　/　FIELD OF VIEW",
+      "type": "cards",
+      "title": "一面墙，\n三种线索",
+      "items": [
+        {
+          "title": "边界",
+          "body": "沿着明暗交界处，找出转角。",
+          "evidenceId": "corner"
+        },
+        {
+          "title": "尺度",
+          "body": "用人影和台阶的相对大小感受空间。",
+          "evidenceId": "scale"
+        },
+        {
+          "title": "方向",
+          "body": "顺着台阶往上看，辨认视线的终点。",
+          "evidenceId": "direction"
+        }
+      ],
+      "conclusion": "这些是读图线索，不是可以代替图纸的精确尺寸。"
+    },
+    {
+      "eyebrow": "仰视　/　OCULUS",
+      "type": "plate",
+      "image": "detail",
+      "title": "天光落下来",
+      "body": "抬头看向圆形开口。日光掠过粗糙的墙面，越靠近边缘，细小的凹凸越清楚。",
+      "caption": "想象中的美术馆　·　第二个取景点",
+      "points": [
+        {
+          "label": "开口",
+          "focus": [
+            22,
+            14
+          ],
+          "zoom": 2.18,
+          "note": "开口弧边的一圈金色亮线，隔开了天空和墙面。",
+          "target": {
+            "question": "在圆弧围出的区域内找到蓝天。",
+            "feedback": "天空是蓝色的，墙面偏暖。顺着两种颜色交界的位置，就能读出开口的弧度。",
+            "center": [18,14],
+            "radius": [17,14]
+          }
+        },
+        {
+          "label": "肌理",
+          "focus": [
+            52,
+            49
+          ],
+          "zoom": 2.45,
+          "note": "亮处的表面并不平，凹凸在侧光里形成细小的影子。",
+          "target": {
+            "question": "找到金色大光斑右上角的尖端。",
+            "feedback": "这里的斜边切开了明暗。沿边缘往下，能看见墙面纹理在侧光中更清晰。",
+            "center": [63,27],
+            "radius": [7,8]
+          }
+        },
+        {
+          "label": "暗线",
+          "focus": [
+            69,
+            74
+          ],
+          "zoom": 2.15,
+          "note": "底部的弧线向上抬起，和天井的圆弧相呼应。",
+          "target": {
+            "question": "找到画面下方那条向右上弯的细亮边的中段。",
+            "feedback": "暗部里还留着一条很窄的亮边。它和上面的天井轮廓一起，提示墙面在转弯。",
+            "center": [51,73],
+            "radius": [12,7]
+          }
+        }
+      ]
+    },
+    {
+      "eyebrow": "取景　/　THREE SHOTS",
+      "type": "process",
+      "title": "用三个镜头走完这段路",
+      "items": [
+        {
+          "title": "远看",
+          "body": "让人影和整段台阶同时入画。",
+          "image": "hero",
+          "focus": [
+            72,
+            92
+          ]
+        },
+        {
+          "title": "靠近",
+          "body": "用墙面转角，把视线引向上方。",
+          "image": "hero",
+          "focus": [
+            72,
+            26
+          ]
+        },
+        {
+          "title": "停下",
+          "body": "留下圆形开口，观察边缘明暗。",
+          "evidenceId": "pause",
+          "image": "detail",
+          "focus": [
+            16,
+            2
+          ]
+        }
+      ],
+      "conclusion": "镜头变近时，保留一段上一幅里出现过的墙面。"
+    },
+    {
+      "eyebrow": "停留　/　DWELL TIME",
+      "type": "chart",
+      "title": "观众在哪一处停得最久？",
+      "unit": "秒",
+      "max": 60,
+      "source": "虚构的单次看图练习，分别计时",
+      "rows": [
+        {
+          "label": "入口暗墙",
+          "value": 18
+        },
+        {
+          "label": "转角台阶",
+          "value": 32
+        },
+        {
+          "label": "圆形天井",
+          "value": 51
+        }
+      ]
+    },
+    {
+      "eyebrow": "评图　/　CRITIQUE",
+      "type": "judgement",
+      "title": "这一张，留下什么？",
+      "questions": [
+        {
+          "id": "q0",
+          "topic": "空间尺度",
+          "prompt": "构图里只剩下整面石墙。怎样更直观地表达它有多高？",
+          "options": [
+            "在墙面加许多纹理",
+            "把画面调得更亮",
+            "保留一旁的人影与台阶"
+          ],
+          "answer": 2,
+          "explanation": "熟悉的参照能让眼睛比较大小，但不能由此断言精确高度。",
+          "evidenceId": "scale"
+        },
+        {
+          "id": "q1",
+          "topic": "视线方向",
+          "prompt": "你想引导观众先低头，再向上看。哪条线索最有用？",
+          "options": [
+            "从近到远抬升的台阶",
+            "墙面的颜色名称",
+            "看图所花的时间"
+          ],
+          "answer": 0,
+          "explanation": "台阶把近处和高处连了起来，可以顺着它移动视线。",
+          "evidenceId": "direction"
+        }
+      ]
+    },
+    {
+      "eyebrow": "尾声　/　AFTER LIGHT",
+      "type": "closing",
+      "title": "再看一次入口",
+      "items": [
+        {
+          "title": "找边界",
+          "body": "从暗墙找到转角。"
+        },
+        {
+          "title": "找尺度",
+          "body": "把人的身影留在画里。"
+        }
+      ],
+      "conclusion": "这一次，光从哪里开始？",
+      "image": "hero"
+    }
+  ]
+}

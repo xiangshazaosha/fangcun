@@ -1,0 +1,211 @@
+{
+  "title": "芦苇与鹤",
+  "homepage": "cover",
+  "logo": "brand/fangcun-logo.svg",
+  "brand": "方寸 FANGCUN",
+  "background": "none",
+  "model": "none",
+  "images": {
+    "hero": {
+      "src": "art/hero.png",
+      "alt": "一只向左迈步的丹顶鹤，羽毛以细墨线绘成。",
+      "focus": [
+        44,
+        29
+      ]
+    },
+    "detail": {
+      "src": "art/detail.png",
+      "alt": "米黄色芦苇穗和停在细枝上的红蜻蜓。",
+      "focus": [
+        59,
+        36
+      ]
+    }
+  },
+  "slides": [
+    {
+      "eyebrow": "野外图志　/　湿地篇",
+      "type": "cover",
+      "title": "芦苇与鹤",
+      "display": "FIELD NOTES",
+      "subtitle": "一页湿地观察笔记，\n从一只抬起的脚写起。",
+      "image": "hero"
+    },
+    {
+      "eyebrow": "观察方法　/　第一节",
+      "type": "chapter",
+      "number": "01",
+      "title": "等它落脚",
+      "goal": "停在一个动作上，分清眼睛看见了什么，心里又补上了什么。"
+    },
+    {
+      "eyebrow": "记录栏　/　野外笔记",
+      "type": "cards",
+      "title": "什么值得\n写下来？",
+      "items": [
+        {
+          "title": "位置",
+          "body": "以一丛芦苇为参照，记下鸟站在哪一侧。",
+          "evidenceId": "site"
+        },
+        {
+          "title": "动作",
+          "body": "写下抬脚、停步、低头，先不解释原因。",
+          "evidenceId": "act"
+        },
+        {
+          "title": "时间",
+          "body": "用两次记录的时刻，标明这段观察有多长。",
+          "evidenceId": "time"
+        }
+      ],
+      "conclusion": "换一个人读这三行，他能画出同一个场景吗？"
+    },
+    {
+      "eyebrow": "标本页　/　图版二",
+      "type": "plate",
+      "image": "detail",
+      "title": "看一眼苇梢",
+      "body": "沿着穗尖向下找，一只蜻蜓停在细枝上。它的落点可以描述，来意却不能从这张图里看出来。",
+      "caption": "图版二　·　观察示意，非实地鉴定照片",
+      "points": [
+        {
+          "label": "蜻蜓",
+          "focus": [
+            59,
+            36
+          ],
+          "zoom": 3,
+          "note": "红色的腹部向左下倾斜，透明的翅膀伸到穗下。",
+          "target": {
+            "question": "在苇叶上找到那只红色的小昆虫。",
+            "center": [59,37],
+            "radius": [6,6]
+          }
+        },
+        {
+          "label": "苇穗",
+          "focus": [
+            62,
+            12
+          ],
+          "zoom": 2.35,
+          "note": "逆着穗尖向下看，细枝在主茎上汇合。",
+          "target": {
+            "question": "找顶部向右弯曲的羽毛状花穗。",
+            "center": [74,10],
+            "radius": [16,9]
+          }
+        },
+        {
+          "label": "根部",
+          "focus": [
+            24,
+            84
+          ],
+          "zoom": 2.4,
+          "note": "留意地面附近交叠的茎和枯叶。",
+          "target": {
+            "question": "找到几根茎在地面交汇的地方。",
+            "center": [24,90],
+            "radius": [13,8]
+          }
+        }
+      ]
+    },
+    {
+      "eyebrow": "书写练习　/　三步",
+      "type": "process",
+      "title": "把一段印象写成记录",
+      "items": [
+        {
+          "title": "先定位",
+          "body": "09:10，芦苇左侧有一只鹤。"
+        },
+        {
+          "title": "再写变化",
+          "body": "09:11，它抬起右脚，向前一步。"
+        },
+        {
+          "title": "另列问题",
+          "body": "是什么让它改变了位置？",
+          "evidenceId": "ask"
+        }
+      ],
+      "conclusion": "把末行留给疑问，不把它混进前两行。"
+    },
+    {
+      "eyebrow": "记录回看　/　示例",
+      "type": "chart",
+      "title": "笔记里，停步出现了几次？",
+      "unit": "次",
+      "max": 10,
+      "source": "课堂虚构笔记，按动作出现次数计",
+      "rows": [
+        {
+          "label": "停步",
+          "value": 8
+        },
+        {
+          "label": "低头",
+          "value": 5
+        },
+        {
+          "label": "向前一步",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "eyebrow": "辨认事实　/　练习",
+      "type": "judgement",
+      "title": "哪一句可以放进观察栏？",
+      "questions": [
+        {
+          "id": "q0",
+          "topic": "看见与猜测",
+          "prompt": "你在苇丛边看到一只鹤低头。现在能写什么？",
+          "options": [
+            "它正在寻找幼鸟",
+            "它低下头，喙朝水面",
+            "它想躲开我们"
+          ],
+          "answer": 1,
+          "explanation": "喙的方向可以再看一遍；寻找或躲避都在猜动机。",
+          "evidenceId": "act"
+        },
+        {
+          "id": "q1",
+          "topic": "可复查的位置",
+          "prompt": "同伴晚来了一步，哪句更容易让他找到位置？",
+          "options": [
+            "在那丛高芦苇的左侧",
+            "在我觉得安静的地方",
+            "在它最爱的岸边"
+          ],
+          "answer": 0,
+          "explanation": "参照物和左右关系让另一位观察者也能定位。",
+          "evidenceId": "site"
+        }
+      ]
+    },
+    {
+      "eyebrow": "归档　/　观察日志",
+      "type": "closing",
+      "title": "留一行空白",
+      "items": [
+        {
+          "title": "今天",
+          "body": "记下能重看的动作。"
+        },
+        {
+          "title": "下次",
+          "body": "带着没回答的问题回来。"
+        }
+      ],
+      "conclusion": "合上本子，再看一眼。",
+      "image": "hero"
+    }
+  ]
+}

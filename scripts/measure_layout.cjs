@@ -24,13 +24,14 @@ module.exports = function measureLayout() {
 
     // A grid may fit while text inside it is clipped. Attribute a bad text run
     // to the input field, without putting slide copy into the diagnostic.
-    const panel = el.matches('.content-card,.closing-actions > div,[data-layout-box],.statement,button');
+    const panel = el.matches('.content-card,.closing-actions > div,[data-layout-box],[data-check=rows],.statement,button,[data-lab-zone],.lab-rail > *');
     const clipped = new Set();
     if (!el.matches('.judge-board')) {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         if (!node.data.trim()) continue;
         const parent = node.parentElement;
+        if (parent.closest('svg[aria-hidden=true],[hidden]')) continue;
         const button = parent.closest('button');
         const box = button ? button.getBoundingClientRect() : panel ? r : bounds;
         range.selectNodeContents(node);
@@ -65,6 +66,34 @@ module.exports = function measureLayout() {
   ]) check(slide.querySelector(selector), field);
   slide.querySelectorAll('.content-card,.closing-actions > div').forEach((card, index) =>
     check(card, 'items[' + index + ']'));
+  for (const element of slide.querySelectorAll('[data-check],.focus-switch')) {
+    check(element, element.dataset.check || 'focus');
+  }
+  for (const zone of slide.querySelectorAll('[data-lab-zone]')) {
+    const field = 'lab.' + zone.dataset.labZone;
+    check(zone, field);
+    const stack = [];
+    for (const [i, part] of [...zone.children].entries()) {
+      if (!part.matches('.lab-work')) check(part, field + '[' + i + ']', stack, zone.getBoundingClientRect());
+    }
+  }
+  // A wrapped label must not shift a column's zero plane. Use authored sizes
+  // for the ratios: skewed lane edges can change the transformed bounding box.
+  let zero;
+  slide.querySelectorAll('.bars .track').forEach((track, index) => {
+    const fill = track.querySelector('.fill');
+    const style = getComputedStyle(fill);
+    const vertical = style.getPropertyValue('--axis').trim() === 'y';
+    const field = 'rows[' + index + '].value';
+    const r = track.getBoundingClientRect(), origin = vertical ? r.bottom : r.left;
+    if (zero === undefined) zero = origin;
+    if (Math.abs(zero-origin) > epsilon) issues.push({kind:'baseline',field});
+    const side = vertical ? 'offsetHeight' : 'offsetWidth';
+    const share = parseFloat(style.getPropertyValue('--share'))/100;
+    if (!Number.isFinite(share) || Math.abs(fill[side]-track[side]*share) > 1) {
+      issues.push({kind:'proportion',field});
+    }
+  });
 
   const board = slide.querySelector('.judge-board');
   if (board) {

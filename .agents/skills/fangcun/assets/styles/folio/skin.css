@@ -1,0 +1,42 @@
+/* 纸上图志 — uncoated stock, vermilion and specimen ink. */
+@font-face{font-family:FangSerif;src:url("fonts/NotoSerifSC.ttf") format("truetype");font-weight:200 900;font-display:swap}
+:root{--face:FangSerif,serif;--paper:#f7f3e8;--fg:#243c32;--accent:#af3725;--hero-weight:760}
+.slide:not(.prologue){
+  background-image:repeating-linear-gradient(93deg,#966f2803 0 1px,transparent 1px 4px),radial-gradient(ellipse at 57% 50%,#fff7,transparent 78%);
+}
+.rule::before,.rule::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--fg);top:-3px}
+.rule::after{right:0}
+.eyebrow{font-family:var(--face);font-size:24px;letter-spacing:.18em}
+.cover .display{font:600 23px/1.4 Georgia,serif;letter-spacing:.31em;border-left:35px solid var(--accent);padding-left:20px;margin-bottom:29px}
+.cover h1{letter-spacing:.03em}
+.cover .subtitle{letter-spacing:.08em;font-family:var(--face);font-weight:590;line-height:1.82}
+.picture{mix-blend-mode:multiply}
+.cover .picture{top:134px;width:968px;height:881px;right:75px}
+.cover .disc{display:block;width:375px;height:375px;top:105px;left:110px;background:#e36b4f;border-radius:50%;opacity:.8}
+.cover .picture::after{content:"";position:absolute;top:86px;left:71px;border:1px solid #584e3570;border-radius:50%;width:730px;height:730px;z-index:-1}
+.subject{mix-blend-mode:multiply}
+:is(.cover,.closing) .rule{right:var(--gutter)}
+.chapter,.chart{--paper:#203e34;--fg:#f8f1dc;--accent:#ffac87}
+:is(.chapter,.chart):not(.prologue){background-image:radial-gradient(ellipse at 65% 40%,#fff1,transparent 80%)}
+.metric p{font:500 214px/1.25 Georgia,serif}
+.chart .track{height:24px;border-bottom:1px solid var(--line);background:none}
+.chart .track::before{content:"";height:31px;position:absolute;left:0;right:0;background:repeating-linear-gradient(90deg,var(--paper) 0 3px,transparent 3px 10%)}
+:is(.chapter,.chart) .default-mark{filter:grayscale(1) invert(1)}
+.chapter .spot{opacity:.38}
+.chapter-copy h2{font-weight:640}
+.chapter-no{font:400 209px/1 Georgia,serif;letter-spacing:-.07em}
+.cards .specimen{height:319px;top:479px;left:142px}
+.cards .spot{opacity:.64}
+.cards .sequence{left:868px}
+.cards .content-card h3{font-size:43px}
+.statement{border-top:1px solid var(--line);letter-spacing:.035em}
+.statement::before{content:"";display:inline-block;background:var(--accent);width:16px;height:16px;vertical-align:middle;margin-right:27px}
+.plate .visual{height:742px;top:178px}
+.plate-copy .page-title{letter-spacing:.01em}
+.plate-copy small{border-left:0;color:var(--accent);padding:24px 0 0;border-top:1px solid var(--line);font-family:var(--face);font-weight:630}
+.process .ordinal{font:400 103px/.95 Georgia,serif}
+.process .sequence:not(.film){gap:0}
+.process .sequence:not(.film) .content-card{border-top-width:1px;padding-right:60px}
+.process .sequence:not(.film) .content-card::before{content:"";position:absolute;top:-12px;left:0;width:22px;height:22px;border-radius:50%;background:var(--accent)}
+.process .sequence:not(.film) .content-card:not(:last-child)::after{right:80px;top:57px}
+.closing-copy h2{letter-spacing:.02em}

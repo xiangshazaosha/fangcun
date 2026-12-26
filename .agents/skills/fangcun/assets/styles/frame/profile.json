@@ -1,0 +1,19 @@
+{
+  "id": "frame",
+  "name": "光影长镜",
+  "serif": true,
+  "tag": "空间叙事 · 品牌故事",
+  "swatch": "#dba477",
+  "tone": "#2a1b12",
+  "brief": "把文稿写成三次取景：先给空间关系，再近看一个细节，最后回到人的决策。16:9 摄影左侧留连续暗墙供暖白宋体排字，人物只作尺度；机位只推进一小步，正文切回浅色版心。比较数据注明来源，避免给概念图编造地点或建筑师。",
+  "motion": {
+    "cover": "dolly",
+    "chapter": "contour",
+    "cards": "line",
+    "plate": "shutter",
+    "process": "line",
+    "chart": "scale",
+    "judgement": "settle",
+    "closing": "dolly"
+  }
+}

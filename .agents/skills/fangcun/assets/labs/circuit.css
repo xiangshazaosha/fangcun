@@ -1,0 +1,58 @@
+/* C54. Warm insulating board and patch leads, with a second schematic view of the same circuit. */
+.slide[data-specimen=circuit],#reader:has([data-lab=circuit]){
+  --fg:#222924;--paper:#f4f0e6;--accent:#a63c1d;background:var(--paper)
+}
+.slide[data-specimen=circuit] .brand.default-mark{filter:none}
+.bench{color:#212720;isolation:isolate}
+.slide .bench{flex:none;height:700px;margin-top:22px}
+.bench>svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.bench .knife{transform-origin:703px 555px;transform:rotate(-34deg);transition:transform .21s cubic-bezier(.32,.05,.12,1.32)}
+[data-closed=true] .bench .knife{transform:rotate(0deg)}
+.bench .filament{stroke:#544237}
+.bench[data-lit] .filament{stroke:#fffde1;filter:drop-shadow(0 0 8px #fc8000)}
+.bench .glow{opacity:var(--glow,0);transition:opacity .2s}
+[data-view=bench] .symbols,[data-view=diagram] .physical{visibility:hidden}
+.bench [data-cables]{z-index:2}
+.bench [data-cables] path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bench .cord{--lead:#1d5e56}
+.bench .cord.hot{--lead:#bc461c}
+.bench .cord.return{--lead:#303337}
+.bench .casing{stroke:#27170642;stroke-width:21;transform:translateY(4px)}
+.bench .lead{stroke:var(--lead);stroke-width:17}
+.bench .shine{stroke:#ffffff46;stroke-width:3;transform:translateY(-4px)}
+.bench [data-preview]{stroke:#9c431e;stroke-width:12;stroke-dasharray:18 13}
+.bench .energized{stroke:#ffe58b;stroke-width:6;stroke-dasharray:9 34;animation:flow var(--pace) infinite linear}
+[data-view=diagram] .bench :is(.casing,.shine){display:none}
+[data-view=diagram] .bench .lead{stroke-width:10}
+[data-view=diagram] .bench .energized{stroke-width:4}
+@keyframes flow{to{stroke-dashoffset:-43}}
+.bench button[data-port],#reader .bench button[data-port]{
+  z-index:3;position:absolute;translate:-50% -50%;width:8.55%;border-radius:50%;aspect-ratio:1;
+  min-width:44px;min-height:44px;background:transparent;padding:0;border:0;display:grid;
+  place-items:center;cursor:crosshair;touch-action:none
+}
+.bench [data-port]>span{
+  display:grid;place-items:center;width:81%;aspect-ratio:1;border-radius:50%;color:white;
+  background:radial-gradient(circle closest-side,#333632 64%,#151510 66%,#f5c687 69%,#8b522d 78%,#ebce98 85%,#6e502e 97%);
+  box-shadow:0 .15em .24em #38200777,inset 0 .09em .19em #fff6;font:800 1.16em/1 var(--sans);transition:transform .18s
+}
+.bench [data-port=p]>span{color:#ffa96d}
+.bench [data-port][data-linked]>span{box-shadow:0 0 0 .13em #fdf4cf,0 .17em .16em #4827054d}
+.bench [data-port]:is(:hover,[aria-pressed=true],[data-pulling],[data-snap])>span{
+  outline:.15em solid #ba4417;outline-offset:3px;transform:scale(1.12)
+}
+.bench [data-port][data-snap]>span{outline-color:#00805e}
+.bench button[data-act=lever],#reader .bench button[data-act=lever]{
+  position:absolute;z-index:1;left:68%;top:57.5%;height:20%;width:16%;min-height:44px;
+  border:0;background:transparent;padding:0;cursor:pointer
+}
+[data-closed=true] button[data-act=lever],#reader [data-closed=true] button[data-act=lever]{top:69%}
+[data-lab=circuit] .lab-readout strong{color:var(--accent);font-size:3.57em}
+[data-lab=circuit] .lab-readout b{font-size:1.32em}
+[data-lab=circuit] .lab-goal{max-width:18em;text-wrap:balance}
+[data-lab=circuit] .lab-goal b{white-space:nowrap}
+[data-lab=circuit] .lab-actions button{padding-inline:.5em}
+[data-lab=circuit] .lab-rail{gap:.96em}
+#reader .bench{aspect-ratio:1.57;margin-top:.8em}
+#reader .bench [data-port] span{width:87%;font-size:.95em}
+#reader [data-lab=circuit] .lab-readout strong{font-size:2.97em}

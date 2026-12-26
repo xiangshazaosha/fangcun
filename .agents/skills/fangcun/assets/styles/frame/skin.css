@@ -1,0 +1,48 @@
+/* 光影长镜 — deep shadows, warm type, one continuous architectural plane. */
+@font-face{font-family:FangSerif;src:url("fonts/NotoSerifSC.ttf") format("truetype");font-weight:200 900;font-display:swap}
+:root{--face:FangSerif,serif;--paper:#f6efe4;--fg:#301f17;--accent:#954222;--hero-weight:600;--tracking:0}
+.cover,.plate,.closing,.process{--paper:#281b15;--fg:#fff7e5;--accent:#f9c288}
+:is(.cover,.plate,.closing,.process) .default-mark{filter:grayscale(1) invert(1)}
+.rule{opacity:.79}
+.eyebrow{letter-spacing:.18em;font-size:20px;font-weight:560}
+.cover .picture,.closing .picture{inset:0;width:100%;height:100%}
+:is(.cover,.closing) .picture::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(15,9,5,.75),rgba(28,12,6,.39) 45%,transparent 70%),linear-gradient(#0904019c,transparent 23% 73%,#13090499)
+}
+.closing .picture::after{background:linear-gradient(90deg,#160d08fa,#160d08c9 52%,#160d0800 85%),linear-gradient(#090401ab,transparent 23% 73%,#13090499)}
+.picture .subject{object-fit:cover}
+.cover-copy{top:50%;width:860px}
+.cover h1{font-size:min(var(--hero),159px);letter-spacing:.09em}
+.cover .subtitle{font-family:var(--face);color:var(--fg);font-size:34px;font-weight:500;letter-spacing:.08em;margin-top:53px}
+.cover-next{bottom:152px;gap:100px;font-size:24px;font-weight:450}
+.chapter-no{font:400 245px/.92 Georgia,serif;color:var(--fg);letter-spacing:-.07em}
+.chapter-copy h2{font-size:min(88px,var(--hero))}
+.chapter .visual{width:770px;height:737px;right:122px;top:191px}
+.chapter .spot,.cards .spot,.drawing .spot{fill:#c39364;opacity:.56}
+.chapter-tech-note{font-size:30px}
+.cards .sequence{left:842px}
+.cards .page-title{width:642px;font-size:86px}
+.cards .ordinal{font:400 54px/1.1 Georgia,serif}
+.cards .specimen{top:481px;left:113px;height:287px;width:355px}
+.plate .picture{left:0;top:0;width:983px;height:1080px}
+.plate .picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#180800b3,transparent 18%,transparent)}
+.plate .rule{left:1070px}
+.plate .page-title{font-size:min(92px,var(--hero))}
+.plate .subtitle{font-weight:350;font-size:31px;line-height:1.85;letter-spacing:.026em}
+.plate small{border-left:none;border-top:1px solid var(--line);padding:23px 0 0;font-size:22px}
+.process .ordinal{font:400 103px/.96 Georgia,serif}
+.process .content-card{border-top-width:1px}
+.process .content-card h3{font-size:52px;font-weight:590}
+.process .content-card p{font-weight:360}
+.statement{font-weight:560;border-top-width:1px}
+.chart .metric p{font:400 210px/1.33 Georgia,serif}
+.chart .metric{width:631px}
+.chart .track{height:11px}
+.chart .bars{display:flex;justify-content:space-between;align-items:stretch;gap:27px;height:455px;left:786px}
+.chart .bar-row{flex:1;min-width:0;display:grid;grid-template-rows:308px minmax(0,1fr);gap:15px}
+.chart .bar-row p{grid-row:2;display:grid;grid-template-rows:1fr auto;align-items:start;gap:4px;font-size:29px;line-height:1.34}
+.chart .track{grid-row:1;height:308px;position:relative;margin:0}
+.chart .fill{--axis:y;width:100%;height:var(--share);transform-origin:center bottom;position:absolute;bottom:0}
+.closing-copy h2{letter-spacing:.035em}
+.closing-actions b{font-family:var(--face)}

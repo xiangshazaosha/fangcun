@@ -9,6 +9,73 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / '.agents/skills/fangcun'
 
 
+def studio_checks(registry, problems):
+    """A shared source closure plus one evidence record per skin, not copies of the engine."""
+    records = SKILL / 'references/extractions'
+
+    def verify(identifier):
+        filename = records / f'{identifier}-v1.json'
+        if not filename.is_file():
+            problems.append('Missing Studio evidence: ' + identifier)
+            return {}
+        record = json.loads(filename.read_text(encoding='utf-8'))
+        if record.get('id') != identifier or not record.get('files'):
+            problems.append('Invalid Studio evidence: ' + identifier)
+        for name, fingerprint in record.get('files', {}).items():
+            file = SKILL / name
+            if not file.resolve().is_relative_to(SKILL) or not file.is_file():
+                problems.append('Missing Studio source: ' + name)
+            elif hashlib.sha256(file.read_bytes()).hexdigest() != fingerprint:
+                problems.append('Studio source changed; review evidence: ' + name)
+        return record
+
+    shared = verify('studio')
+    for folder in ('studio', 'atlas', 'studio-fonts', 'labs'):
+        for file in (SKILL / 'assets' / folder).glob('*'):
+            if file.is_file() and file.relative_to(SKILL).as_posix() not in shared.get('files', {}):
+                problems.append('Unrecorded Studio source: ' + file.name)
+    recipes = json.loads((SKILL / 'assets/studio/recipes.json').read_text(encoding='utf-8'))
+    for name, recipe in recipes.items():
+        if not recipe.get('prompt') or not recipe.get('reference', {}).get('url', '').startswith('https://'):
+            problems.append('Missing motion recipe origin: ' + name)
+    labs = SKILL / 'assets/labs'
+    exercises = json.loads((labs / 'collection.json').read_text(encoding='utf-8'))
+    prompts = json.loads((labs / 'recipes.json').read_text(encoding='utf-8'))
+    if [s.get('lab') for s in exercises['slides']] != list(prompts) or not prompts:
+        problems.append('Workshop order or available exercises differ from recipes')
+    for name, recipe in prompts.items():
+        if not recipe.get('prompt') or not recipe.get('reference', {}).get('url', '').startswith('https://'):
+            problems.append('Missing interaction recipe origin: ' + name)
+        for suffix in ('.js', '.css'):
+            if not (labs / (name + suffix)).is_file():
+                problems.append('Missing lab module: ' + name + suffix)
+    if exercises.get('model') != 'none' or exercises.get('background') != 'none':
+        problems.append('Implicit workshop media defaults')
+    for key, asset in exercises['images'].items():
+        src = labs / asset['src']
+        if not src.resolve().is_relative_to(labs) or not src.is_file() or not asset.get('alt'):
+            problems.append('Workshop illustration missing or not local: ' + key)
+    for entry in registry['styles']:
+        if entry.get('engine') != 'studio':
+            continue
+        name = entry['id']
+        record = verify(name)
+        folder = SKILL / entry['runtime']
+        profile = json.loads((folder / 'profile.json').read_text(encoding='utf-8'))
+        config = json.loads((folder / 'deck.json').read_text(encoding='utf-8'))
+        if (profile['id'] != name or profile['name'] != entry['name'] or record.get('version') != entry['version']
+                or config.get('background') != 'none' or config.get('model') != 'none'):
+            problems.append('Inconsistent Studio registration: ' + name)
+        if set(profile['motion'].values()) - recipes.keys():
+            problems.append('Unknown motion recipe: ' + name)
+        if not any(sum('target' in p for p in s.get('points', [])) >= 2 for s in config['slides'] if s['type'] == 'plate'):
+            problems.append('Missing image investigation in sample: ' + name)
+        for file in folder.rglob('*'):
+            if file.is_file() and '__pycache__' not in file.parts:
+                if file.relative_to(SKILL).as_posix() not in record.get('files', {}):
+                    problems.append('Unrecorded style file: ' + name + '/' + file.name)
+
+
 def check():
     problems = []
     license_file = ROOT / 'LICENSE'
@@ -21,6 +88,7 @@ def check():
     if license_file.is_file() and 'LicenseRef-Xiaoye-NC-Reciprocal-2.0' not in license_file.read_text(encoding='utf-8'):
         problems.append('Unexpected current license version')
     registry = json.loads((SKILL / 'references/styles/registry.json').read_text(encoding='utf-8'))
+    studio_checks(registry, problems)
     ids = set()
     code = (SKILL / 'references/code-reference.md').read_text(encoding='utf-8')
     for entry in registry['styles']:

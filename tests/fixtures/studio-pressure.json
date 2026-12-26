@@ -1,0 +1,116 @@
+{
+  "title": "一笔一画，读懂社区图书角",
+  "homepage": "cover",
+  "brand": "方寸 FANGCUN",
+  "logo": "",
+  "background": "none",
+  "model": "none",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "一笔一画，读懂社区图书角",
+      "eyebrow": "同一份内容 · 课堂观察",
+      "subtitle": "用相同的提问，记录不同场景。"
+    },
+    {
+      "type": "chapter",
+      "number": "02",
+      "title": "四次观察记录",
+      "goal": "在不同时间看同一张桌子。"
+    },
+    {
+      "type": "cards",
+      "title": "怎么做观察记录？",
+      "items": [
+        {
+          "title": "入口",
+          "body": "从门口开始记下一个动作。"
+        },
+        {
+          "title": "书架",
+          "body": "观察读者在哪里停下脚步。"
+        },
+        {
+          "title": "借阅",
+          "body": "听一听借阅时的提问。"
+        },
+        {
+          "title": "离开",
+          "body": "只记动作，不记录姓名。"
+        }
+      ],
+      "conclusion": "记录的对象是行为，而不是身份。"
+    },
+    {
+      "type": "process",
+      "title": "把观察结果整理成图",
+      "items": [
+        {
+          "title": "阅读",
+          "body": "只记一条变化。"
+        },
+        {
+          "title": "记录",
+          "body": "只记一条变化。"
+        },
+        {
+          "title": "分组",
+          "body": "只记一条变化。"
+        },
+        {
+          "title": "核对",
+          "body": "只记一条变化。"
+        }
+      ],
+      "conclusion": "把结论放回原始记录再读一次。"
+    },
+    {
+      "type": "chart",
+      "title": "五次记录中哪次借得最多？",
+      "source": "示例练习，不是实测值。",
+      "unit": "次",
+      "max": 24,
+      "rows": [
+        {
+          "label": "上午",
+          "value": 3
+        },
+        {
+          "label": "第一次在入口处",
+          "value": 6
+        },
+        {
+          "label": "书架边",
+          "value": 7.5
+        },
+        {
+          "label": "社区自习区第二排",
+          "value": 20
+        },
+        {
+          "label": "门口",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "下一次再看什么？",
+      "items": [
+        {
+          "title": "对象",
+          "body": "记下一个可以复查的事实。"
+        },
+        {
+          "title": "时间",
+          "body": "记下一个可以复查的事实。"
+        },
+        {
+          "title": "位置",
+          "body": "记下一个可以复查的事实。"
+        }
+      ],
+      "conclusion": "下一次带着问题来。"
+    }
+  ]
+}

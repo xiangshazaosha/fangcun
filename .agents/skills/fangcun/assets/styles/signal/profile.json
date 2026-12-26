@@ -1,0 +1,19 @@
+{
+  "id": "signal",
+  "name": "暗场光学",
+  "serif": false,
+  "tag": "产品发布 · 技术拆解",
+  "swatch": "#ff7439",
+  "tone": "#070809",
+  "brief": "把技术文稿改成一次可复盘的暗场演示。找出一个可被镜头放大的物理细节，黑底冷边缘光，橙色只指示焦点或数据。让光圈从局部开到完整设备，随后以线稿拆原理、同一刻度比结果、一道有反馈的题检验理解。不要编型号、精度或销量。",
+  "motion": {
+    "cover": "iris",
+    "chapter": "contour",
+    "cards": "bridge",
+    "plate": "iris",
+    "process": "relay",
+    "chart": "scale",
+    "judgement": "settle",
+    "closing": "settle"
+  }
+}

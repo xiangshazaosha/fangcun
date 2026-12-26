@@ -1,0 +1,19 @@
+{
+  "id": "folio",
+  "name": "纸上图志",
+  "serif": true,
+  "tag": "自然手记 · 知识课堂",
+  "swatch": "#294a39",
+  "tone": "#f5f0e3",
+  "brief": "把文稿改写成一册野外手记。先选一句能被观察验证的标题；左页用大号中文宋体，右页只放一张无字白底手绘标本，用纸色正片叠底，朱红只出现一次。用静态名词列提纲、逐项揭开证据，再给一处可放大的细节。不要把模拟数据写成实测发现。",
+  "motion": {
+    "cover": "ink",
+    "chapter": "contour",
+    "cards": "bridge",
+    "plate": "ink",
+    "process": "relay",
+    "chart": "scale",
+    "judgement": "settle",
+    "closing": "ink"
+  }
+}

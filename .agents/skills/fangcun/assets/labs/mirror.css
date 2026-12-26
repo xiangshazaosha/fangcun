@@ -1,0 +1,34 @@
+/* C55. Optical goniometer; the graduated arc is drawn from the same angles as the ray. */
+.slide[data-specimen=mirror],#reader:has([data-lab=mirror]){
+  --fg:#f5f5e9;--paper:#091b21;--accent:#f7ce80;background:var(--paper)
+}
+.slide[data-specimen=mirror] .default-mark{filter:grayscale(1) invert(1)}
+.mirror-field{
+  background:radial-gradient(ellipse 50% 58% at 50% 54%,#204451 0%,#0f303d88 52%,transparent);
+  user-select:none
+}
+.optic{touch-action:none;cursor:grab;overflow:visible}
+.optic:active{cursor:grabbing}
+.machine-grid{stroke:#73909a;stroke-width:1.4;opacity:.46}
+.optic-scale path{stroke:#a8c2c4}
+.optic-scale text{fill:#bed2cf;font:500 25px var(--sans)}
+.optic [data-goal]{fill:#0b1921;stroke:#66838d;stroke-width:2}
+.optic [data-goal] text{font:800 29px var(--narrow);fill:#9ab2b8;stroke:none}
+.optic [data-goal][data-state=now]{stroke:#f8cc85;stroke-width:4}
+.optic [data-state=now] text{fill:#f8cc85}
+.optic [data-state=hit],.optic [data-state=done]{stroke:#f8cc85;stroke-width:4}
+.optic :is([data-state=hit],[data-state=done]) .bull{fill:#ffda8e;stroke:none}
+.optic [data-state=hit] text,.optic [data-state=done] text{fill:#172429}
+.optic .normal{stroke:#a4d7db;stroke-width:2.5;fill:none}
+.optic [data-normal]{stroke-dasharray:10 9}
+.ray-live{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px #ffc167b0)}
+.saved-rays{stroke:#ddba78;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.mirror-pair{font-weight:560;font-size:.94em;color:var(--secondary)}
+[data-lab=mirror] .lab-readout strong{font-size:3.5em;color:var(--accent)}
+[data-lab=mirror] .lab-goal{text-wrap:balance}
+[data-lab=mirror] .lab-rail{gap:.68em}
+[data-lab=mirror] .lab-readout b{font-size:1.19em}
+#reader .mirror-field{aspect-ratio:1.38}
+#reader .optic-scale text{font-size:33px}
+#reader .optic [data-goal] text{font-size:38px}
+#reader .ray-live{stroke-width:7px}

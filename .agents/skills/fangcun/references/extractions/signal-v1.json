@@ -1,0 +1,57 @@
+{
+  "id": "signal",
+  "version": "1.0.0",
+  "createdUTC": "2026-12-26",
+  "name": "暗场光学",
+  "origin": "方寸新作：文字描述生成独立图像，未提供第三方参考图、客户附件或成品源码。页面设计与程序独立编写。",
+  "references": "Bang Motion / UI Moments / Emotion Agency；详见 references/visual-research-2026-12.md。原站不是运行依赖。",
+  "source": "assets/styles/signal",
+  "entry": "scripts/new_deck.py --style signal",
+  "shared": "studio-v1.json",
+  "split": {
+    "identity": "近黑背景、冷白主字、单一橙光。标题要在灯光以外，暖色编码焦点而非贴满全页。Barlow Condensed 承担设备简称和大数，中文用清晰粗黑体。",
+    "mechanism": "固定舞台、讲图、数据、动效与判断题共用 C44–C51。讲图加入 C58 寻证；其他独立实验按 C52–C60 另选，不自动混入题材。",
+    "optional": "概念镜头和叶片微距是生成图，没有品牌和真实规格。换成获准设备图时尽量保留黑边，核实正视、侧视和局部位置；准确结构说明优先真实图纸。",
+    "subject": "光圈之内及本题讲稿、图表数值、题库和插图只用于示例。"
+  },
+  "excluded": "不要铺满 HUD、激光、浮空指标或假刻度；实拍图若有重要标识，避免用高光吞掉它。",
+  "pages": 8,
+  "illustrations": 2,
+  "mapping": {
+    "skin.css + profile.json": "复制到本款根目录，覆盖共用版式参数，提供默认动作映射。",
+    "deck.json": "八页示例，讲图的三个目标逐一对照实际原图位置。正式稿用本题 --config 和针对性反馈。",
+    "art/hero.png + art/detail.png": "仅复制明确选中的示例图。--art none 移除观察点与分镜，转为程序线稿。",
+    "art-prompts.json": "与生成请求一致，仅示例图谱可见；不作为客户项目输入。",
+    "references/styles/signal.md": "设计约束；不参与网页运行。"
+  },
+  "checks": {
+    "layouts": 24,
+    "detailViews": 9,
+    "huntTargets": 9,
+    "gameRounds": 6,
+    "readerDetail": true,
+    "readerGame": true,
+    "motionSamples": 8,
+    "stepAndControlIsolation": true,
+    "deepLinks": true,
+    "reducedKeyboard": true,
+    "pageCount": 8
+  },
+  "views": [
+    "1920×1080",
+    "1280×720",
+    "390×844"
+  ],
+  "verify": "node scripts/qa_deck.cjs --deck decks/interaction-atlas/signal --out .qa/signal",
+  "screenshots": "docs/visual-atlas.png；另检三处寻证、移动端对话框与回合，详细截图留在本机 QA。",
+  "limits": "概念示意不作事实证据；不保证任意长度或任意取景自动适配，换题后须重验。非跨浏览器认证。",
+  "files": {
+    "assets/styles/signal/art-prompts.json": "8f4174ed6e6477aff38356f0dabcb6b6cece5e40ed5e79b9d343fbb7ae604a3b",
+    "assets/styles/signal/art/detail.png": "1c788e4739d22441816969d6264dd8b6d3c85a1aa36d37f3e44693d4179ba4d2",
+    "assets/styles/signal/art/hero.png": "72b50d989ecd6962d8be7b9f59bb69d658bf7720b8e22af2b7a6c8dd906c5d2c",
+    "assets/styles/signal/deck.json": "65885ebc21891adcf4fb31449b1ccf9cd66969ff71186f828bc4f98312d2684f",
+    "assets/styles/signal/profile.json": "474632126b45faf029465666c7fd02b57db495275ada39fe9928f62c65f875f7",
+    "assets/styles/signal/skin.css": "01c111baf4a0c2f480ac35381fe5682b273740136af1737fecdac14406114d18",
+    "references/styles/signal.md": "c3836919ab5b6e0e658e40f058efe2cd1a5d6d4ae1f44518f5fdc5b2dbdf08db"
+  }
+}

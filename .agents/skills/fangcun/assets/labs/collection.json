@@ -1,0 +1,96 @@
+{
+  "title": "光与器物 · 互动工坊",
+  "homepage": "none",
+  "background": "none",
+  "model": "none",
+  "images": {
+    "meter": {
+      "src": "meter.png",
+      "alt": "光落在橘子和盛水的棱纹玻璃杯上，橘皮在水中盘成螺旋。AI 生成的曝光练习样片。"
+    },
+    "ridge": {
+      "src": "ridge.png",
+      "alt": "暮色中的蓝色雪山，左上有一轮橘红色太阳。"
+    },
+    "fox": {
+      "src": "fox.png",
+      "alt": "一只橘色的赤狐朝右跃起，身后拖着长尾。"
+    },
+    "pines": {
+      "src": "pines.png",
+      "alt": "从左右伸入画面的深蓝松枝，松针上有积雪。"
+    }
+  },
+  "slides": [
+    {
+      "type": "lab",
+      "lab": "camera",
+      "title": "从拆机到试拍",
+      "eyebrow": "01    /    光学结构    ·    概念机",
+      "image": "meter",
+      "targetStop": 8
+    },
+    {
+      "type": "lab",
+      "lab": "circuit",
+      "title": "点亮灯丝",
+      "eyebrow": "02    /    电流与功率    ·    虚拟电路",
+      "resistance": 12,
+      "startVolts": 3,
+      "targetVolts": 6
+    },
+    {
+      "type": "lab",
+      "lab": "mirror",
+      "title": "借一道光",
+      "eyebrow": "03    /    反射定律    ·    平面镜",
+      "targets": [
+        54,
+        122,
+        88
+      ]
+    },
+    {
+      "type": "lab",
+      "lab": "match",
+      "title": "谁在控光？",
+      "eyebrow": "04    /    器件与作用    ·    关系连线",
+      "pairs": [
+        {
+          "left": "光圈",
+          "right": "调节进光量",
+          "note": "光圈改变通光孔径。其他条件相同，孔径越小，进光越少。"
+        },
+        {
+          "left": "平面镜",
+          "right": "反射光线",
+          "note": "镜面改变光的传播方向，入射角和反射角都以法线为基准。"
+        },
+        {
+          "left": "感光元件",
+          "right": "光信号转电信号",
+          "note": "感光元件把接收到的光转换为电信号，供后续成像处理。"
+        },
+        {
+          "left": "快门",
+          "right": "控制曝光时间",
+          "note": "快门控制曝光持续多久，不改变光圈的孔径。"
+        }
+      ],
+      "conclusion": "光圈管大小，快门管时间；镜面改变方向，感光元件完成转换。"
+    },
+    {
+      "type": "lab",
+      "lab": "layers",
+      "title": "雪野三重奏",
+      "eyebrow": "05    /    遮挡与视差    ·    纸上光箱",
+      "goal": "让赤狐越过山脊，躲在松枝之后。哪一片应该离你最近？",
+      "planes": [
+        {"name": "远山", "image": "ridge", "note": "这是一整张不透光的底纸。压在它后面的图案会被完全挡住。"},
+        {"name": "赤狐", "image": "fox", "box": [21, 29, 71, 71], "note": "赤狐遮住了一段山脊，可它的前爪还应该被松针挡住一点。"},
+        {"name": "松枝", "image": "pines", "note": "松枝从画外伸进来。只有放在赤狐前面，松针才能盖住它的前爪。"}
+      ],
+      "conclusion": "山在远处，狐狸在林间。拖动视点，看看离你最近的松枝是不是移动得更多。"
+    }
+  ]
+}

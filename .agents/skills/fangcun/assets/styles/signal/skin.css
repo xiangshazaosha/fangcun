@@ -1,0 +1,40 @@
+/* 暗场光学 — black bench, illuminated edges, active orange. */
+:root{--paper:#08090b;--fg:#f6f5ef;--accent:#ff813d;--hero-weight:780;--tracking:-.04em}
+.slide:not(.prologue) .default-mark{filter:grayscale(1) invert(1)}
+.eyebrow{font-size:20px;letter-spacing:.145em}
+.eyebrow::before{content:"";display:inline-block;width:13px;height:13px;vertical-align:2px;margin-right:18px;background:var(--accent)}
+.rule{height:10px;background:repeating-linear-gradient(to right,currentColor 0px 2px,transparent 2px 21px);opacity:.36}
+:is(.cover,.closing) .picture{mix-blend-mode:screen}
+.cover .rule,.closing .rule{width:550px}
+.cover .picture{width:1104px;height:1104px;right:-104px;top:96px}
+.cover .eyebrow{right:auto;left:346px}
+.cover .picture::before{content:"";position:absolute;inset:13% 5% 5% 10%;border:1px solid #595653;border-radius:50%;z-index:-1}
+.cover .picture::after{content:"";position:absolute;inset:9% 2% 2% 6%;border:1px dashed #595653;border-radius:50%;z-index:-1}
+.cover-copy{top:46.8%}
+.cover .display{font-size:304px;line-height:.93;margin-bottom:28px;letter-spacing:-.03em}
+.cover h1{font-size:min(var(--hero),130px)}
+.cover .subtitle{margin-top:26px;font-size:31px;letter-spacing:.09em}
+.cover-next{border-color:var(--accent)}
+.chapter{--paper:#111216}
+.chapter-no{color:var(--fg);font-size:288px;letter-spacing:-.025em}
+.chapter .visual{right:65px;top:135px;width:883px;height:883px;color:#ceccbf}
+.chapter-tech-note{border-left:4px solid var(--accent);padding-left:32px}
+.cards .page-title{left:1056px;top:193px;font-size:77px}
+.cards .sequence{left:var(--gutter);width:855px;right:auto}
+.cards .specimen{left:1282px;width:399px;top:421px}
+.cards .content-card{grid-template-columns:105px 1fr}
+.cards .ordinal{font-size:76px}
+.plate .visual{height:716px;top:203px;width:884px}
+.plate .subject{object-fit:cover}
+.plate .window{border:1px solid #333}
+.plate .picture::after{content:"";position:absolute;inset:32px;background:linear-gradient(#fff,#fff) left top/3px 41px,linear-gradient(#fff,#fff) left top/41px 3px,linear-gradient(#fff,#fff) right bottom/3px 41px,linear-gradient(#fff,#fff) right bottom/41px 3px;background-repeat:no-repeat}
+.plate small{font-size:23px;letter-spacing:.05em}
+.process .content-card{padding-top:24px}
+.process .ordinal{font-size:145px}
+.process .content-card h3{margin-top:22px}
+.process .statement{border:0;background:var(--accent);padding:30px 34px;color:#070707}
+.chart .track{height:24px}
+.chart .fill{background:repeating-linear-gradient(90deg,var(--fg) 0 11px,transparent 11px 14px)}
+.chart .highlight .fill{background:repeating-linear-gradient(90deg,var(--accent) 0 11px,transparent 11px 14px)}
+.judge-board [data-game=next]{background:var(--accent);border-color:var(--accent);color:#12100e}
+.closing .picture{width:752px;height:752px;right:96px;top:179px}

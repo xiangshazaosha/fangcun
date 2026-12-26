@@ -1,0 +1,122 @@
+{
+  "ink": {
+    "name": "洇开图版",
+    "aim": "从轮廓到细节",
+    "prompt": "像掀开一张标本衬纸：先出现页眉细线，再让一条偏斜的遮罩露出原画。标题按整句轻抬，说明最后出现。墨色稳定，不加飞散颗粒。",
+    "reference": {
+      "date": "2026-12-21",
+      "title": "A Journey of Wonder · 以插画组织页面",
+      "url": "https://cssdesignawards.com/sites/a-journey-of-wonder/50986/"
+    }
+  },
+  "iris": {
+    "name": "光圈开启",
+    "aim": "先局部，再看整件",
+    "prompt": "把图片初始可见区收在主体焦点；沿同一圆心张开，不旋转产品。标题保持水平，副文稍后入场。保留原图明暗，结束后可以立刻放大。",
+    "reference": {
+      "date": "2026-12-05",
+      "title": "Oil Motion · 区分主体变化与画面过渡",
+      "url": "https://github.com/oil-oil/oil-motion"
+    }
+  },
+  "sprint": {
+    "name": "套印冲刺",
+    "aim": "用方向感表现交接",
+    "prompt": "让主体向它面对的方向切进版心，冲过终点一点再回位。大字错半拍跟上，文字最后停在整像素，不拉伸字形，不重复闪烁。",
+    "reference": {
+      "date": "2026-11-10",
+      "title": "Codrops · 动态排印中的节奏",
+      "url": "https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/"
+    }
+  },
+  "dolly": {
+    "name": "暗部推镜",
+    "aim": "把视线引向空间",
+    "prompt": "只有照片做一次很慢的景别变化；让近景退到构图全貌，暗墙上的标题在原处显现。四边不露底，字幕不随镜头缩放，结尾定格。",
+    "reference": {
+      "date": "2026-12-02",
+      "title": "What the Rain Saw · 只移动摄影机",
+      "url": "https://tympanus.net/codrops/2026/12/02/what-the-rain-saw/"
+    }
+  },
+  "contour": {
+    "name": "循线成形",
+    "aim": "看清结构与关系",
+    "prompt": "让结构线从同一个起笔点分批绘出，成形后显示关系句；静态轮廓始终可读。按路径长度归一化，不让最后一笔拖慢翻页。",
+    "reference": {
+      "date": "2026-11-05",
+      "title": "Anim Slides · 让图形解释动作",
+      "url": "https://github.com/KehanLiu/anim-slides"
+    }
+  },
+  "bridge": {
+    "name": "同形接页",
+    "aim": "把上一页结构变成当前页索引",
+    "prompt": "在章节页和下一张提纲页保留同一幅矢量线稿。测量它在舞台上的前后中心与等比尺寸，从章节大图缩到页边索引，图形移开后再引入文字。不复制上一页正文；没有上一幅时退到描线。",
+    "reference": {
+      "date": "2026-12-18",
+      "title": "Emotion Agency · 同一世界里的场景连续性",
+      "url": "https://tympanus.net/codrops/2026/12/18/emotion-agency/"
+    }
+  },
+  "shutter": {
+    "name": "分栏开幕",
+    "aim": "沿画面结构依次打开画幅",
+    "prompt": "将图面纵向分成八列，像逐片打开的遮光板，从靠近视线起点的一列依次落下。只裁切画幅，不分割字形或按钮；最后恢复完整图片，没有缝隙和重复图层。",
+    "reference": {
+      "date": "2026-11-09",
+      "title": "au-rél.io · 模块化网格与画面揭示",
+      "url": "https://tympanus.net/codrops/2026/11/09/au-rel-io/"
+    }
+  },
+  "line": {
+    "name": "条目显影",
+    "aim": "先名词后解释",
+    "prompt": "先排好每一项的名称，用短距离纵向位移从上到下显现。口述时每次只补一条依据，不晃动已经出现的内容。",
+    "reference": {
+      "date": "2026-12-21",
+      "title": "197 Historias Ilustradas · 原生文字与时间轴",
+      "url": "https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/"
+    }
+  },
+  "relay": {
+    "name": "接力递进",
+    "aim": "强调因果顺序",
+    "prompt": "让步骤编号按阅读顺序传递一次，保留终态作为导航线。每次推进只显出当前说明，禁止把未讲解内容一并提前播放。",
+    "reference": {
+      "date": "2026-12-23",
+      "title": "Clipo · 具象动作承载信息流",
+      "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
+    }
+  },
+  "scale": {
+    "name": "同尺展开",
+    "aim": "在共同基线比较",
+    "prompt": "同一单位从零刻度同时起跑，条长按真实比例定格。突出项对应一条真实记录，数值和来源保持静态，不用滚动虚构中间值。",
+    "reference": {
+      "date": "2026-10-27",
+      "title": "HTML 讲解板 · 图表和流程分开做",
+      "url": "https://github.com/sirioberati/YouTube-AI-Motion-Graphics"
+    }
+  },
+  "settle": {
+    "name": "轻落版",
+    "aim": "把注意力让给内容",
+    "prompt": "只做短暂的文字落版；题干、控件和反馈不位移，保持键盘焦点，点击时不要触发翻页。",
+    "reference": {
+      "date": "2026-10-26",
+      "title": "Animating with Agents · 收敛动画与提示词",
+      "url": "https://tympanus.net/codrops/2026/10/26/animating-agents-gsap-animaxxing/"
+    }
+  },
+  "none": {
+    "name": "静态阅读",
+    "aim": "减少干扰、录屏和审阅",
+    "prompt": "不播放入场；保留逐步揭示、图像焦点和交互反馈，切换时立即归位。",
+    "reference": {
+      "date": "持续维护",
+      "title": "W3C · 交互触发的动效",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+    }
+  }
+}

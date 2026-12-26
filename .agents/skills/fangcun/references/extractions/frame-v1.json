@@ -1,0 +1,57 @@
+{
+  "id": "frame",
+  "version": "1.0.0",
+  "createdUTC": "2026-12-26",
+  "name": "光影长镜",
+  "origin": "方寸新作：文字描述生成独立图像，未提供第三方参考图、客户附件或成品源码。页面设计与程序独立编写。",
+  "references": "BBF / au-rél.io / What the Rain Saw；详见 references/visual-research-2026-12.md。原站不是运行依赖。",
+  "source": "assets/styles/frame",
+  "entry": "scripts/new_deck.py --style frame",
+  "shared": "studio-v1.json",
+  "split": {
+    "identity": "材料的暖色来自场景本身；大字偏暖白，正文在深浅两块版心之间交替。标题和按钮放到连续暗面，不把照片降成模糊背景。",
+    "mechanism": "固定舞台、讲图、数据、动效与判断题共用 C44–C51。讲图加入 C58 寻证；其他独立实验按 C52–C60 另选，不自动混入题材。",
+    "optional": "概念美术馆与天井是两张独立生成图，没有真实地址或设计师。替换前确认左侧约半幅可供阅读，右半部有可信尺度；授权现场图不足时不要冒称实拍。",
+    "subject": "光的尺度及本题讲稿、图表数值、题库和插图只用于示例。"
+  },
+  "excluded": "不靠黑条制造电影感，不给概念图填写真实客户、建筑奖项或工程尺寸。",
+  "pages": 8,
+  "illustrations": 2,
+  "mapping": {
+    "skin.css + profile.json": "复制到本款根目录，覆盖共用版式参数，提供默认动作映射。",
+    "deck.json": "八页示例，讲图的三个目标逐一对照实际原图位置。正式稿用本题 --config 和针对性反馈。",
+    "art/hero.png + art/detail.png": "仅复制明确选中的示例图。--art none 移除观察点与分镜，转为程序线稿。",
+    "art-prompts.json": "与生成请求一致，仅示例图谱可见；不作为客户项目输入。",
+    "references/styles/frame.md": "设计约束；不参与网页运行。"
+  },
+  "checks": {
+    "layouts": 24,
+    "detailViews": 9,
+    "huntTargets": 9,
+    "gameRounds": 6,
+    "readerDetail": true,
+    "readerGame": true,
+    "motionSamples": 8,
+    "stepAndControlIsolation": true,
+    "deepLinks": true,
+    "reducedKeyboard": true,
+    "pageCount": 8
+  },
+  "views": [
+    "1920×1080",
+    "1280×720",
+    "390×844"
+  ],
+  "verify": "node scripts/qa_deck.cjs --deck decks/interaction-atlas/frame --out .qa/frame",
+  "screenshots": "docs/visual-atlas.png；另检三处寻证、移动端对话框与回合，详细截图留在本机 QA。",
+  "limits": "概念示意不作事实证据；不保证任意长度或任意取景自动适配，换题后须重验。非跨浏览器认证。",
+  "files": {
+    "assets/styles/frame/art-prompts.json": "e349ecc8075b81fd5c311b157e21ba8c6b93a9c757e67c66e67cac8a836ec3c3",
+    "assets/styles/frame/art/detail.png": "3e24261c8c95f839fe4c77ed998b136f7485b5a6a1f429c6f37a62719bd0afdc",
+    "assets/styles/frame/art/hero.png": "346f55e1c0ab6b0777701de6abbb7e99266055445e9530a90c2489f41fa62407",
+    "assets/styles/frame/deck.json": "c660bd2f76990cbab8e4937df03b920a0c171ca82769ceca51697e0260bb2642",
+    "assets/styles/frame/profile.json": "c200276a0fa35fd3ef8f659c9638a4e85197bb57d3490f428e7ec29d1e4f05bd",
+    "assets/styles/frame/skin.css": "eda3be2c1a434c0b383c7b2ade0c8e8ffa1a40bb67cde0cd57a8c68d5e38d5c2",
+    "references/styles/frame.md": "406a6df74e569d9c9d8fb0b225c33aa72b2515be43a18fdb2436ffe1243f7c41"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "press",
+  "version": "1.0.0",
+  "createdUTC": "2026-12-26",
+  "name": "套印竞速",
+  "origin": "方寸新作：文字描述生成独立图像，未提供第三方参考图、客户附件或成品源码。页面设计与程序独立编写。",
+  "references": "The Fold / Kinetic Typography on Scroll；详见 references/visual-research-2026-12.md。原站不是运行依赖。",
+  "source": "assets/styles/press",
+  "entry": "scripts/new_deck.py --style press",
+  "shared": "studio-v1.json",
+  "split": {
+    "identity": "纸白、钴蓝、橘红三层。先有无字单色网点图，再由页面画第二色几何块与平行线。大词前倾，正文端正；速度来自构图方向，不来自反复抖动。",
+    "mechanism": "固定舞台、讲图、数据、动效与判断题共用 C44–C51。讲图加入 C58 寻证；其他独立实验按 C52–C60 另选，不自动混入题材。",
+    "optional": "向右的成年跑者与握棒手部只服务于本题。新图需让运动方向指向下一层信息，干净白底，无广告牌与伪品牌。检查手指、握持位置与关节，不让插画承担运动技术证明。",
+    "subject": "交棒一瞬及本题讲稿、图表数值、题库和插图只用于示例。"
+  },
+  "excluded": "不用班级比赛成绩、现有队徽、品牌衣饰和假赛事背书。",
+  "pages": 8,
+  "illustrations": 2,
+  "mapping": {
+    "skin.css + profile.json": "复制到本款根目录，覆盖共用版式参数，提供默认动作映射。",
+    "deck.json": "八页示例，讲图的三个目标逐一对照实际原图位置。正式稿用本题 --config 和针对性反馈。",
+    "art/hero.png + art/detail.png": "仅复制明确选中的示例图。--art none 移除观察点与分镜，转为程序线稿。",
+    "art-prompts.json": "与生成请求一致，仅示例图谱可见；不作为客户项目输入。",
+    "references/styles/press.md": "设计约束；不参与网页运行。"
+  },
+  "checks": {
+    "layouts": 24,
+    "detailViews": 9,
+    "huntTargets": 9,
+    "gameRounds": 6,
+    "readerDetail": true,
+    "readerGame": true,
+    "motionSamples": 8,
+    "stepAndControlIsolation": true,
+    "deepLinks": true,
+    "reducedKeyboard": true,
+    "pageCount": 8
+  },
+  "views": [
+    "1920×1080",
+    "1280×720",
+    "390×844"
+  ],
+  "verify": "node scripts/qa_deck.cjs --deck decks/interaction-atlas/press --out .qa/press",
+  "screenshots": "docs/visual-atlas.png；另检三处寻证、移动端对话框与回合，详细截图留在本机 QA。",
+  "limits": "概念示意不作事实证据；不保证任意长度或任意取景自动适配，换题后须重验。非跨浏览器认证。",
+  "files": {
+    "assets/styles/press/art-prompts.json": "878c49611311380a2663381244578e64ce03ac66d1c3e809e1e70f6f95d2b281",
+    "assets/styles/press/art/detail.png": "cd398dd35c062c7ee0ba4242de1f204b2f2bb4b7b1533a94db02ad141007e6b7",
+    "assets/styles/press/art/hero.png": "bb477918d27bb55814a8b736446536ef7f49900b075a1a5f431d8fe75f61139a",
+    "assets/styles/press/deck.json": "17d759025ed8be4bb687c604bfcf6b0a63626e56f7a0aa2e1f6c27eeff47f345",
+    "assets/styles/press/profile.json": "74e2c15237b2b14e3a0b06ac560dd7887349cb3faf5b504776134761d57a791f",
+    "assets/styles/press/skin.css": "8e8b2a4d806a89dc83fc46da3eaab3ee7c0f2f92398ca5b1d14ca19b46523caa",
+    "references/styles/press.md": "56a533f60b823e568f0036a9f574b3e3532fe108f26dff38b6b389ec2a469161"
+  }
+}

@@ -1,0 +1,79 @@
+/* C53. Contact shadow underneath the actual moving mesh, not a stock camera still. */
+.slide[data-specimen=camera] .lab-surface{top:142px;left:24px;width:1193px;height:817px}
+.camera-space{isolation:isolate;min-width:0}
+.camera-space::before,.camera-space::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.camera-space::before{background:radial-gradient(ellipse 56% 51% at 49% 51%,#5861694a 0%,#585b651a 65%,transparent)}
+.camera-space::after{top:74%;bottom:0;background:radial-gradient(ellipse closest-side,#0009,#0003 44%,transparent);opacity:.55}
+.camera-space canvas{cursor:grab;touch-action:none}
+.camera-space canvas[data-holding]{cursor:grabbing!important}
+.cam-view{position:absolute;inset:auto 1.6% -4px;display:flex;gap:.1em;align-items:center}
+.cam-view button[data-act=shoot]{margin-right:auto}
+.cam-view [data-act=shoot]::before{display:inline-block;content:"";width:.66em;height:.66em;background:var(--accent);border-radius:50%;margin-right:.4em}
+.cam-view button,.diagram-note{font-size:.8em;color:var(--secondary)}
+.lab-board .cam-view button{font-size:.78em;border-color:transparent;min-height:2.1em}
+.diagram-note{position:absolute;top:3%;left:4%}
+.cam-parts{display:flex;gap:.45em;justify-content:center;margin-top:.25em}
+.cam-parts button,#reader .cam-parts button{flex-basis:17%;font-size:.95em}
+.lab-board .cam-parts button[aria-pressed=true],#reader .cam-parts button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.lab-board .camera-space button[data-hover],.lab-board .cam-parts button[data-hover]{border-color:var(--accent);color:var(--accent)}
+.lab-board .cam-parts [data-in],#reader .cam-parts [data-in]{box-shadow:0 4px inset var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.cam-light{display:flex;align-items:center;gap:1em}
+.cam-iris{width:4.4em;height:4.4em;flex:none;fill:none;stroke:var(--hair);stroke-width:1.25}
+.cam-iris polygon{fill:var(--accent);stroke:var(--accent)}
+.cam-light .lab-readout{flex:1}
+.cam-light .lab-readout strong{font-size:3.18em}
+.cam-light .lab-readout b{font-size:1.32em}
+[data-lab=camera] .lab-rail{gap:1em}
+#reader .camera-space{aspect-ratio:1.46;padding-bottom:2.38em}
+#reader .cam-view{right:0;left:0;bottom:-5px}
+#reader .cam-view button{font-size:.93em;border-color:transparent;min-height:44px}
+#reader .diagram-note{top:0;bottom:auto;left:0}
+#reader .cam-parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0}
+#reader .cam-parts button{font-size:.93em;padding:0}
+#reader .cam-light .lab-readout strong{font-size:2.7em}
+@media(max-width:410px){
+  #reader .cam-view{gap:0}
+  #reader .cam-view button{padding-inline:4px}
+}
+@media(max-width:324px){
+  #reader .cam-view [data-act=shoot]::before{display:none}
+}
+@media(max-width:316px){
+  #reader .cam-parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #reader .lab-board .lab-actions button{font-size:.92em}
+  #reader .cam-view button{padding-inline:.3em}
+}
+/* C59. Full-bleed comparison on the same stage, using a single local exposure sample. */
+[data-meter] .diagram-note{display:none}
+[data-meter] .lab-surface{padding-inline:3%}
+.meter-frame{position:absolute;inset:0;display:grid;align-items:center}
+.meter-compare{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#111}
+.meter-view,.meter-view img,.meter-compare [data-wipe]{position:absolute;inset:0;width:100%;height:100%}
+.meter-view img{display:block;object-fit:contain}
+.meter-view:empty{
+  background:
+    radial-gradient(circle at 50% 50%,#f27535 0 13%,#0b1923 13.2% 19%,#ffcf6a 19.2% 21%,transparent 21.2%),
+    linear-gradient(to right,#c04423 20%,#ec9f48 20% 40%,#a9bd9f 40% 60%,#408d91 60% 80%,#245276 80%) center 82% / 100% 18% no-repeat,
+    linear-gradient(to right,#19191a 10%,#333 10% 20%,#4c4c4c 20% 30%,#666 30% 40%,#808080 40% 50%,#999 50% 60%,#b2b2b2 60% 70%,#ccc 70% 80%,#e5e5e5 80% 90%,white 90%)
+}
+.meter-b{clip-path:inset(0 0 0 var(--divide))}
+.meter-mark{position:absolute;top:0;bottom:0;left:var(--divide);width:3px;transform:translateX(-50%);background:white;box-shadow:0 0 8px #0008}
+.meter-mark::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2.2em;line-height:2.2;text-align:center;border-radius:50%;background:#161618dd;border:2px solid white;color:white}
+.meter-compare [data-wipe]{appearance:none;cursor:ew-resize;opacity:0;margin:0;touch-action:pan-y}
+.meter-compare [data-wipe]::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+.meter-compare [data-wipe]::-moz-range-thumb{width:1px;height:1px}
+.meter-compare:has([data-wipe]:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+.meter-tag{position:absolute;top:.7em;left:.8em;background:#151516d6;color:white;font-weight:700;padding:.1em .6em;font-size:.93em}
+.meter-tag+.meter-tag{left:auto;right:.8em}
+.meter-labels{display:flex;justify-content:space-between;align-items:center;min-height:2.55em;gap:.4em;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.meter-labels b{color:var(--accent);margin-right:.38em}
+#reader [data-meter] .lab-surface{padding:0}
+#reader [data-meter] .camera-space{padding:0;aspect-ratio:16/9}
+#reader .meter-labels{font-size:clamp(13px,3.7vw,1em);min-height:2.2em}
+@media(max-width:480px) and (max-height:780px){
+  #reader :not([data-meter])>.lab-surface>.camera-space{max-height:max(195px,32svh)}
+  #reader .cam-light{gap:.67em}
+  #reader .cam-light .cam-iris{width:2.85em;height:2.85em}
+  #reader .cam-light .lab-readout strong{font-size:2.3em}
+  #reader .cam-light .lab-readout span{line-height:1.28}
+}

@@ -97,8 +97,8 @@
     },
     "references/code-reference.md": {
       "sourceSHA256": "d7e0789108d7fbf55eb62def383645bd6ed790dcabaf51d5bba8584215f58caf",
-      "snapshotSHA256": "75d9081b4653405187cc411137d6944c7967761c6e6e872fe7a61f4ed2004c8d",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: Append C44-C46 without editing C23-C28."
+      "snapshotSHA256": "0df9a72d12201ff1254cf882251c74a80a27d99d605c238f8cf77cd442c19834",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: Append C44-C46 without editing C23-C28. 2026-12-26 UTC: C47–C51 Studio adapter, art, timeline, guided detail and comparison contracts. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/design-language.md": {
       "sourceSHA256": "a4eb2100b946a2bb38e25069ad47876ba2f4ce0c07b0fd0c18c0a4665b6b9be3",
@@ -106,22 +106,23 @@
     },
     "references/interaction-patterns.md": {
       "sourceSHA256": "94171bc38459dcab260888b7f2ada9b5d18186f67793b3cd03d285a3865d4462",
-      "snapshotSHA256": "56faec35d0ff52e430bd3b4a3802a7aa58be07a47cbc3ab02b212c3b9b86adc6",
-      "adaptation": "Fangcun user-feedback revision: mandatory media intake, content-led games and visible controls; original YanDeck workspace unchanged."
+      "snapshotSHA256": "5e1017c512af67b318fb650d729383b9f05c0f3d7dbe8d36382fed26f8694b3e",
+      "adaptation": "Fangcun user-feedback revision: mandatory media intake, content-led games and visible controls; original YanDeck workspace unchanged. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/production-workflow.md": {
       "sourceSHA256": "d42a3884efa109e64ab8e3c606e7d3369a73d4e956b4d767090d4caf9e16ef62",
-      "snapshotSHA256": "f3388b4f3ff8ced8874d9c5fa02e89976e2897cdcbe37988a94f922edb872ae6",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44: source review, audience-safe configuration and separate private notes."
+      "snapshotSHA256": "589c9fa43b71d5aecaea7c2b0c900178aade3017d388d8523127e9248885d59f",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44: source review, audience-safe configuration and separate private notes. 2026-12-26 UTC: Compare rendered content density and audit real-image focal positions. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/qa-checklist.md": {
       "sourceSHA256": "628c72cab848ceff899b79f5847da62670394115919c7b97b5a9276561456ed9",
-      "snapshotSHA256": "dee7b7e4c0e9591947428c6f7ac19b84aa8116fcf949d2f7f723cd37eba1b37f",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44-C46: check quotes, layout diagnostics and reader behaviour."
+      "snapshotSHA256": "c0b36458ae176aab49839943eefa61582c88e5366321b34435309723d4e51e3c",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44-C46: check quotes, layout diagnostics and reader behaviour. 2026-12-26 UTC: Studio interruption, gallery, media and detail inspection. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/style-catalog.md": {
       "sourceSHA256": "ec9ebf700ddfe44fb091d109a67f622f980813d9b05427dc5cf03b393f8fa61d",
-      "snapshotSHA256": "fbdc6539757baa02e6b4917d028e84554d15b723e656f46e3c577f1ad294b937"
+      "snapshotSHA256": "bddf8c33cf7d3afa0aa3103e9b4cdc0662debca0a56323ef794bfb6493ea86c4",
+      "adaptation": "2026-12-26 UTC: Route to four independent Studio identities, without changing older styles. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/style-extraction.md": {
       "sourceSHA256": "e7947acff857bd8d81a10582fa9bdcb2c8e484dc46fb06a15822b3e08d419b0b",
@@ -129,8 +130,8 @@
     },
     "references/styles/registry.json": {
       "sourceSHA256": "3559bcfccd6484bdd5be288afea4b7b81e4172f4581d154e4f44c5738446aa12",
-      "snapshotSHA256": "65ecbc7b9b857c705e287f16f0c84629afad4f25ae986d08b2759a17ec2bed2d",
-      "adaptation": "2026-12-26: Link the existing ocean entry to C44-C46."
+      "snapshotSHA256": "c058e9da04f4b0d97012865ec916542a634e410b1d0f19f015300967ed3f2719",
+      "adaptation": "2026-12-26: Link the existing ocean entry to C44-C46. 2026-12-26 UTC: Register four runnable Studio styles without changing previous identities. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "references/styles/transparent-glass.md": {
       "sourceSHA256": "d5b2fa4f09e804065ca4dc45b0a86bc755a52de55b97e48005be0a6ec8738b0c",
@@ -143,12 +144,13 @@
     },
     "scripts/new_deck.py": {
       "sourceSHA256": "9ba09386d45ff0857531627db39e16a35c7cfa45f11771c0b9118bcb1525e48b",
-      "snapshotSHA256": "dd08d9aa9058d4485059c511e87e2fed34223768c4b6468c1bfe20517d465721",
-      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: C44: include reusable game, optional manuscript check and staged build."
+      "snapshotSHA256": "2c44bac12683b784965ffdeaf0824e2b1404d9b4d65d8d5e08473ec50ca6908f",
+      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: C44: include reusable game, optional manuscript check and staged build. 2026-12-26 UTC: Use the checked adapter for Studio only, with no implicit customer art. 2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "scripts/serve.py": {
       "sourceSHA256": "70beba8feb7c9b058994ace46d5fd15dbeaab4fed137f87ad95bb14062927072",
-      "snapshotSHA256": "70beba8feb7c9b058994ace46d5fd15dbeaab4fed137f87ad95bb14062927072"
+      "snapshotSHA256": "74e174bc7a42f33cf38ba633752cf2a2d3475e0d415f08e55ba0318654a6aa69",
+      "adaptation": "2026-12-26: C52–C60: hands-on interaction before visual direction; portable Studio controls and isolated preview. Upstream source hash retained."
     },
     "assets/modules/judgement-game.js": {
       "sourceSHA256": "57b4617efef0c8c1dda4f16c70af0495c340b9f7c36b266955c44d69b87e71bd",
@@ -168,6 +170,8 @@
     "Content-led game with consequence/replay is required",
     "Visible labelled controls use separate viewport space",
     "Logo supports user text with agent-designed wordmark; mandatory choice unless supplied",
-    "Particle text offers 2-3 content-based alternatives and custom input in homepage question"
+    "Particle text offers 2-3 content-based alternatives and custom input in homepage question",
+    "C47–C51: Studio engine, art and per-style evidence are recorded separately under references/extractions/.",
+    "C52–C60: reusable lab scenes, generated art, prompts and assembly adapter recorded in references/extractions/studio-v1.json. No client material."
   ]
 }

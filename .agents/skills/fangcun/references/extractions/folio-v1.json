@@ -1,0 +1,57 @@
+{
+  "id": "folio",
+  "version": "1.0.0",
+  "createdUTC": "2026-12-26",
+  "name": "纸上图志",
+  "origin": "方寸新作：文字描述生成独立图像，未提供第三方参考图、客户附件或成品源码。页面设计与程序独立编写。",
+  "references": "A Journey of Wonder / 197 Historias Ilustradas；详见 references/visual-research-2026-12.md。原站不是运行依赖。",
+  "source": "assets/styles/folio",
+  "entry": "scripts/new_deck.py --style folio",
+  "shared": "studio-v1.json",
+  "split": {
+    "identity": "暖纸是底，墨绿是正文，朱色只指一个对象。用 Noto Serif SC 作为大标题和批注，长句回到无衬线。全页一道细界线；封面左侧题名、右侧完整轮廓，章节翻成深绿反页。",
+    "mechanism": "固定舞台、讲图、数据、动效与判断题共用 C44–C51。讲图加入 C58 寻证；其他独立实验按 C52–C60 另选，不自动混入题材。",
+    "optional": "纸色上的细墨动物主图和芦苇局部是独立示意图。换成新物种或器物时要有完整轮廓与纯白边界，避开高光文字底板。不可凭图做物种、季节或行为鉴定。",
+    "subject": "芦苇与鹤及本题讲稿、图表数值、题库和插图只用于示例。"
+  },
+  "excluded": "不用仿古卷轴、印章水印或无关的花鸟底纹。",
+  "pages": 8,
+  "illustrations": 2,
+  "mapping": {
+    "skin.css + profile.json": "复制到本款根目录，覆盖共用版式参数，提供默认动作映射。",
+    "deck.json": "八页示例，讲图的三个目标逐一对照实际原图位置。正式稿用本题 --config 和针对性反馈。",
+    "art/hero.png + art/detail.png": "仅复制明确选中的示例图。--art none 移除观察点与分镜，转为程序线稿。",
+    "art-prompts.json": "与生成请求一致，仅示例图谱可见；不作为客户项目输入。",
+    "references/styles/folio.md": "设计约束；不参与网页运行。"
+  },
+  "checks": {
+    "layouts": 24,
+    "detailViews": 9,
+    "huntTargets": 9,
+    "gameRounds": 6,
+    "readerDetail": true,
+    "readerGame": true,
+    "motionSamples": 8,
+    "stepAndControlIsolation": true,
+    "deepLinks": true,
+    "reducedKeyboard": true,
+    "pageCount": 8
+  },
+  "views": [
+    "1920×1080",
+    "1280×720",
+    "390×844"
+  ],
+  "verify": "node scripts/qa_deck.cjs --deck decks/interaction-atlas/folio --out .qa/folio",
+  "screenshots": "docs/visual-atlas.png；另检三处寻证、移动端对话框与回合，详细截图留在本机 QA。",
+  "limits": "概念示意不作事实证据；不保证任意长度或任意取景自动适配，换题后须重验。非跨浏览器认证。",
+  "files": {
+    "assets/styles/folio/art-prompts.json": "f56f359c46802328a52ac6aa9d71f3ee6b9ce7a64a080b0362a18af1f34f91ab",
+    "assets/styles/folio/art/detail.png": "55a5347e5de026c24a942a5083c7c79772154a9d79247eadf673ad99e80e620c",
+    "assets/styles/folio/art/hero.png": "ce8fe44c1e283dc61ba07a910f01a2a1d9846dd5390bce4f56fc82d903073dd4",
+    "assets/styles/folio/deck.json": "68fbe8f4e6f7ca0bc5b4fc70e673cc644f5ac35ea3227aecc5d8e904a81fc6cf",
+    "assets/styles/folio/profile.json": "a57df6c5616cc8f09f63320ed609bec9175b59b5d9f10b356885a0ef44f8cd53",
+    "assets/styles/folio/skin.css": "9001de7d4f33b6cdaf085582cf7bbd8f7429a5dcbbca73e8d81dbb9933a77933",
+    "references/styles/folio.md": "db6d0294735e0bd926f80d3df66db9e934668397428285ea8413cbe3779b8f74"
+  }
+}

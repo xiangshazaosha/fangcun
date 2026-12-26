@@ -1,0 +1,213 @@
+{
+  "title": "光圈之内",
+  "homepage": "cover",
+  "logo": "brand/fangcun-logo.svg",
+  "brand": "方寸 FANGCUN",
+  "background": "none",
+  "model": "none",
+  "images": {
+    "hero": {
+      "src": "art/hero.png",
+      "alt": "黑色金属镜头的对焦环与橙色反射光。",
+      "focus": [
+        49,
+        48
+      ]
+    },
+    "detail": {
+      "src": "art/detail.png",
+      "alt": "黑色弧形光圈叶片交叠，中心透出一点琥珀色光。",
+      "focus": [
+        35,
+        53
+      ]
+    }
+  },
+  "slides": [
+    {
+      "eyebrow": "OPTICS　/　镜头实验室",
+      "type": "cover",
+      "title": "光圈之内",
+      "display": "IRIS",
+      "subtitle": "看清镜头里那道会变的边界。",
+      "image": "hero"
+    },
+    {
+      "eyebrow": "01　/　APERTURE",
+      "type": "chapter",
+      "number": "01",
+      "title": "先看开口",
+      "goal": "当你旋转光圈环时，试着只盯着叶片围成的那块亮面。"
+    },
+    {
+      "eyebrow": "CONTROL　/　控制变量",
+      "type": "cards",
+      "title": "两张照片，\n只改一项",
+      "items": [
+        {
+          "title": "机位",
+          "body": "固定镜头和相机，不移动机位。",
+          "evidenceId": "position"
+        },
+        {
+          "title": "曝光设置",
+          "body": "这一轮锁定快门和感光度，只调整光圈。",
+          "evidenceId": "control"
+        },
+        {
+          "title": "场景",
+          "body": "固定光源和白色标记的位置。",
+          "evidenceId": "light"
+        }
+      ],
+      "conclusion": "如果两次拍摄的光源也变了，变化就很难归因。"
+    },
+    {
+      "eyebrow": "CLOSE UP　/　光圈叶片",
+      "type": "plate",
+      "image": "detail",
+      "title": "叶片的交界",
+      "body": "放大交叠边缘。沿着一片的弧线走，它在下一片下面消失，再从另一侧露出来。",
+      "caption": "概念渲染　/　不代表实物规格或精确叶片数",
+      "points": [
+        {
+          "label": "开口",
+          "focus": [
+            35,
+            53
+          ],
+          "zoom": 2.25,
+          "note": "中心的琥珀色区域被几条弧形边界围住。",
+          "target": {
+            "question": "寻找几片叶片围住的琥珀色小孔。",
+            "center": [36,49],
+            "radius": [7,10]
+          }
+        },
+        {
+          "label": "交叠",
+          "focus": [
+            61,
+            35
+          ],
+          "zoom": 2.7,
+          "note": "一条高光在相邻的叶片下方消失。",
+          "target": {
+            "question": "点出小孔右上方，叶片上的橙色亮斑。",
+            "feedback": "亮斑落在一片叶片上，沿着弧边追过去，会发现下一片压在它上面。",
+            "center": [54,20],
+            "radius": [6,10]
+          }
+        },
+        {
+          "label": "外圈",
+          "focus": [
+            83,
+            53
+          ],
+          "zoom": 2.3,
+          "note": "外缘的金属环与里面的叶片留有一道暗缝。",
+          "target": {
+            "question": "在画面右侧，找到最外层的橙色竖向反光带。",
+            "feedback": "这条光沿着外缘走，不围成中心的小孔。看反光的走向，可以区分金属环和叶片。",
+            "center": [94,50],
+            "radius": [5,23]
+          }
+        }
+      ]
+    },
+    {
+      "eyebrow": "TEST　/　对照拍摄",
+      "type": "process",
+      "title": "让每一次改变都能复查",
+      "items": [
+        {
+          "title": "锁定",
+          "body": "架好相机，固定光源和场景。"
+        },
+        {
+          "title": "试拍",
+          "body": "转动光圈环，在三处各拍一组。"
+        },
+        {
+          "title": "对齐",
+          "body": "对照同一个白色标记，记录差别。",
+          "evidenceId": "align"
+        }
+      ],
+      "conclusion": "如果画面在变，先回头核对没有锁住的条件。"
+    },
+    {
+      "eyebrow": "CONTACT SHEET　/　选片",
+      "type": "chart",
+      "title": "哪组留下的可比照片最多？",
+      "unit": "张",
+      "max": 12,
+      "source": "虚构的课堂选片清单，每组试拍 12 张",
+      "rows": [
+        {
+          "label": "位置 A",
+          "value": 7
+        },
+        {
+          "label": "位置 B",
+          "value": 11
+        },
+        {
+          "label": "位置 C",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "eyebrow": "REVIEW　/　实验复盘",
+      "type": "judgement",
+      "title": "这一组还要不要重拍？",
+      "questions": [
+        {
+          "id": "q0",
+          "topic": "实验控制",
+          "prompt": "第二次拍照时，自动感光度也跟着变了。怎样处理？",
+          "options": [
+            "保留，两个变化更明显",
+            "只保留较亮的那张",
+            "锁定感光度，再重拍"
+          ],
+          "answer": 2,
+          "explanation": "要比较光圈，需要重新固定其他会影响画面的设置。",
+          "evidenceId": "control"
+        },
+        {
+          "id": "q1",
+          "topic": "对齐证据",
+          "prompt": "两次试拍中，白色标记被人移到了阴影里。下一步？",
+          "options": [
+            "复原标记再试拍",
+            "直接对比色调",
+            "裁掉标记作为结果"
+          ],
+          "answer": 0,
+          "explanation": "位置和光照都变了，无法继续用它作共同参照。",
+          "evidenceId": "light"
+        }
+      ]
+    },
+    {
+      "eyebrow": "END FRAME　/　结束",
+      "type": "closing",
+      "title": "把变化留给光圈",
+      "items": [
+        {
+          "title": "固定",
+          "body": "机位、光源与曝光设置。"
+        },
+        {
+          "title": "对照",
+          "body": "同一块白色标记。"
+        }
+      ],
+      "conclusion": "下一组，从相同条件开始。",
+      "image": "hero"
+    }
+  ]
+}

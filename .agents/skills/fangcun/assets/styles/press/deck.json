@@ -1,0 +1,213 @@
+{
+  "title": "交棒一瞬",
+  "homepage": "cover",
+  "logo": "brand/fangcun-logo.svg",
+  "brand": "方寸 FANGCUN",
+  "background": "none",
+  "model": "none",
+  "images": {
+    "hero": {
+      "src": "art/hero.png",
+      "alt": "钴蓝色网点印刷的短跑者，迈步向右。",
+      "focus": [
+        56,
+        44
+      ]
+    },
+    "detail": {
+      "src": "art/detail.png",
+      "alt": "蓝色半调版画，一只手握着接力棒。",
+      "focus": [
+        54,
+        46
+      ]
+    }
+  },
+  "slides": [
+    {
+      "eyebrow": "接力练习　/　TRACK SESSION",
+      "type": "cover",
+      "title": "交棒一瞬",
+      "display": "RELAY",
+      "subtitle": "四个人的速度，藏在三次交接里。",
+      "image": "hero"
+    },
+    {
+      "eyebrow": "第一段　/　GET SET",
+      "type": "chapter",
+      "number": "01",
+      "title": "交给下一位",
+      "goal": "一段慢放，只看两只手。找出上一棒松开和下一棒握紧的先后。"
+    },
+    {
+      "eyebrow": "分工　/　ON YOUR MARKS",
+      "type": "cards",
+      "title": "谁在等\n谁的信号？",
+      "items": [
+        {
+          "title": "传棒者",
+          "body": "在这次慢速练习中，先发出约好的口令。",
+          "evidenceId": "call"
+        },
+        {
+          "title": "接棒者",
+          "body": "握稳接力棒，再发出确认。",
+          "evidenceId": "grip"
+        },
+        {
+          "title": "观察者",
+          "body": "只记录听到和看到的顺序，不猜谁在犹豫。",
+          "evidenceId": "log"
+        }
+      ],
+      "conclusion": "这是一次协作练习，口令由小组自定。"
+    },
+    {
+      "eyebrow": "定格　/　CONTACT",
+      "type": "plate",
+      "image": "detail",
+      "title": "手与棒之间",
+      "body": "把视线停在握棒的那只手上。放大后，指节和棒身的重叠能帮你辨认接触的位置。",
+      "caption": "动作示意　/　静止画面不能证明松手的先后",
+      "points": [
+        {
+          "label": "指节",
+          "focus": [
+            54,
+            46
+          ],
+          "zoom": 2.45,
+          "note": "先辨认手指弯折的方向，再看指尖和棒身的重叠。",
+          "target": {
+            "question": "哪片指甲从上方压在棒身旁？找到拇指指甲。",
+            "feedback": "拇指盖住棒身的一部分。沿两者相接的边缘，可以判断手和棒谁在前面。",
+            "center": [75,39],
+            "radius": [6,7]
+          }
+        },
+        {
+          "label": "棒端",
+          "focus": [
+            82,
+            16
+          ],
+          "zoom": 2.5,
+          "note": "顺着高光找到棒端，确认接力棒指向右上方。",
+          "target": {
+            "question": "找到最靠近画面右上角的棒端。",
+            "center": [90,10],
+            "radius": [9,10]
+          }
+        },
+        {
+          "label": "套印",
+          "focus": [
+            18,
+            69
+          ],
+          "zoom": 2.7,
+          "note": "蓝色网点的疏密变化，留下手臂的亮部和阴影。",
+          "target": {
+            "question": "找到手腕上留白的护带。",
+            "feedback": "对比护带两侧的深蓝网点，留白的部分看起来更亮，手腕的轮廓也更清楚。",
+            "center": [21,68],
+            "radius": [10,14]
+          }
+        }
+      ]
+    },
+    {
+      "eyebrow": "顺序　/　PASS IT ON",
+      "type": "process",
+      "title": "把交接\n慢放成三拍",
+      "items": [
+        {
+          "title": "听到口令",
+          "body": "传棒者说出约定的短词。"
+        },
+        {
+          "title": "握稳确认",
+          "body": "接棒者握稳后回应。"
+        },
+        {
+          "title": "完成交接",
+          "body": "传棒者听到确认，再松开手。",
+          "evidenceId": "pass"
+        }
+      ],
+      "conclusion": "回看录像时，给三拍各找一个明确的时间点。"
+    },
+    {
+      "eyebrow": "回放　/　BY THE NUMBERS",
+      "type": "chart",
+      "title": "哪一段需要再练一轮？",
+      "unit": "次",
+      "max": 10,
+      "source": "小组模拟记录，每段 10 次，统计未听到确认的次数",
+      "rows": [
+        {
+          "label": "第一棒 → 第二棒",
+          "value": 2
+        },
+        {
+          "label": "第二棒 → 第三棒",
+          "value": 6
+        },
+        {
+          "label": "第三棒 → 第四棒",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "eyebrow": "现场判断　/　YOUR CALL",
+      "type": "judgement",
+      "title": "你会在哪一拍松手？",
+      "questions": [
+        {
+          "id": "q0",
+          "topic": "确认时机",
+          "prompt": "接棒者的手已经碰到棒身，还没有回应。按本组约定怎么做？",
+          "options": [
+            "看到接触就放手",
+            "等到握稳确认再松开",
+            "让观察者替他回应"
+          ],
+          "answer": 1,
+          "explanation": "接触不等于握稳，等约好的确认才能交出这一棒。",
+          "evidenceId": "pass"
+        },
+        {
+          "id": "q1",
+          "topic": "回放记录",
+          "prompt": "观察者只听到第一声口令。哪句话适合写进复盘？",
+          "options": [
+            "第二棒不够专心",
+            "一定是第一棒太紧张",
+            "录音里没听到确认声"
+          ],
+          "answer": 2,
+          "explanation": "缺少声音是可核查的事实，原因还要回到现场确认。",
+          "evidenceId": "log"
+        }
+      ]
+    },
+    {
+      "eyebrow": "终点　/　FINISH",
+      "type": "closing",
+      "title": "下一棒，接好！",
+      "items": [
+        {
+          "title": "先约定",
+          "body": "说清楚交接信号。"
+        },
+        {
+          "title": "再确认",
+          "body": "让下一位真正握稳。"
+        }
+      ],
+      "conclusion": "两个人练一次，再换角色。",
+      "image": "hero"
+    }
+  ]
+}

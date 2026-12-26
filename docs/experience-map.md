@@ -2,10 +2,13 @@
 
 | 原项目实践 | skill 落点 |
 |---|---|
+| 文稿先定玩法，直接操作、试错和重玩 | [互动工坊](../.agents/skills/fangcun/references/interactive-studio.md)、interaction-patterns、C41/C52/C57 |
+| 概念相机拆装、按快门做曝光对照、接线、转镜、配对、找证据、透明层合成 | [可运行机制](../.agents/skills/fangcun/assets/labs)、studio/inspect.js、C53–C56/C58–C60 |
 | frontend-slides 固定舞台和动画演示原则 | fixed-stage.md、viewport-base.css、C01–C03/C08/C16 |
 | YanDeck 素材选择、事实底稿、逐页文案、故事板 | intake.md、production-workflow.md |
 | 默认方寸 Logo、CSSC/专有业务去耦 | SKILL.md、资源边界、默认数据 |
-| 三种独立风格与 Remotion 双色内化 | style-catalog、styles、C23–C30 |
+| 海洋、透明玻璃、Remotion 双色内化 | style-catalog、styles、C23–C30 |
+| 四种原创 Studio 风格、同稿对比、动效和图片提示词 | studio-workflow、motion-cookbook、visual-research-2026-12、C47–C51 |
 | 原动态文字互动、外围减密、成型交接 | homepage.md、粒子模块、C33/C37/C38 |
 | 海洋 hover/点击波纹、鱼群、事件优先级 | 海洋模块、deck.js、C30/C31 |
 | 精灵图预取、alpha 命中、逐帧缓动 | carrier.js、C07/C32；图片私有保存 |

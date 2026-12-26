@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>方寸 · 互动与动效图谱</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="catalog.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header class="mast">
+  <img src="mark.svg" width="132" height="33" alt="方寸 FANGCUN">
+  <h1>互动图谱</h1>
+  <div id="shelves" role="group" aria-label="选择图谱" hidden>
+    <button id="handsOn">互动工坊</button><button id="looks">版式与动效</button>
+  </div>
+  <div class="tools">
+    <button id="guide">使用说明</button>
+    <button id="openBrief" class="primary">提示词与代码 <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
+<main>
+  <aside aria-label="风格选择">
+    <div class="cap"><h2>选择风格</h2><span id="count"></span></div>
+    <div id="list" role="group" aria-label="选择风格"></div>
+    <p class="aside-note">切换风格时保留当前页型，<br>也看看同一页的不同讲法。</p>
+  </aside>
+  <section class="workspace" aria-label="演示预览">
+    <div class="strip">
+      <nav id="chapters" aria-label="跳到页型"></nav>
+      <button id="expand" aria-pressed="false" hidden>放大操作</button>
+      <a id="full" target="_blank" rel="noopener">单独播放 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="canvas">
+      <iframe id="stage" title="互动页面预览" allow="fullscreen"></iframe>
+      <iframe id="objects" title="操作实验" allow="fullscreen" hidden></iframe>
+    </div>
+    <div class="timeline">
+      <button id="play" title="从头播放入场动效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-.7 6M5 2v6h6"/></svg>重播</button>
+      <input type="range" min="0" max="1000" value="1000" aria-label="逐帧查看入场动效" id="seek">
+      <output id="time" for="seek"></output>
+      <label class="picker">入场<select aria-label="试换入场动效" id="recipe"></select></label>
+      <button id="restore" title="恢复这页的原配方">还原</button>
+    </div>
+    <footer>
+      <p id="hint" role="status"></p>
+      <button id="copy" class="copy">复制给 Agent <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button>
+    </footer>
+  </section>
+</main>
+<dialog id="drawer" aria-labelledby="briefTitle">
+  <header><h2 id="briefTitle">提示词与代码</h2><button data-close>关闭</button></header>
+  <p id="smallTitle"></p>
+  <div id="promptKinds" role="group" aria-label="选择提示词类型">
+    <button data-kind="brief">整稿设计</button>
+    <button data-kind="hero">主图生成</button>
+    <button data-kind="detail">细节图生成</button>
+    <button data-kind="meter" hidden>试拍样片生成</button>
+    <button data-kind="ridge" hidden>远山</button>
+    <button data-kind="fox" hidden>赤狐 · 透明</button>
+    <button data-kind="pines" hidden>松枝 · 透明</button>
+  </div>
+  <p id="artHint" hidden>这是当前示意图的生成指令。换题时请重写主体、构图和观察位置，文字由 HTML 排版，不画进图片。</p>
+  <textarea id="prompt" rows="9" spellcheck="false" aria-label="可编辑的制作提示词"></textarea>
+  <button id="copyPrompt" class="primary">复制这段提示词</button>
+  <section id="sourceHelp">
+  <h3>写进单页的配置</h3>
+  <pre><code id="fragment"></code></pre>
+  <p>这里只展示需要合并的字段。改同目录的 deck.json 后，运行 <code>python -B build_deck.py</code> 重新生成。</p>
+  <div class="links"><a id="json" target="_blank" rel="noopener">内容源文件 ↗</a><a id="js" target="_blank" rel="noopener">动效脚本 ↗</a><a id="css" target="_blank" rel="noopener">视觉样式 ↗</a>
+    <a id="geometry" target="_blank" rel="noopener" hidden>相机几何 ↗</a><a id="meter" target="_blank" rel="noopener" hidden>试拍与曝光 ↗</a><a id="cables" target="_blank" rel="noopener" hidden>接线手势 ↗</a>
+  </div>
+  <p id="reference">原理参考，点击才联网：<a target="_blank" rel="noreferrer noopener"></a></p>
+  </section>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <header><h2 id="helpTitle">如何使用图谱</h2><button data-close>关闭</button></header>
+  <ol>
+    <li>先试能动手的部分。在实验页直接操作，或用「放大操作」打开同一块实验台。可以点按代替拖动，切换实验保留进度；重置或刷新会清空。</li>
+    <li>原装示例：相机能拆、能装，也能按机顶的橙色快门试拍。接线可错接、撤回，还可换成电路图观察。试拍只用本地样片，不调用摄像头。</li>
+    <li>版式与动效里可以换风格、切换讲图观察点，点「找图挑战」自己找证据。判断页可以答题、回看依据并重来。</li>
+    <li>拖时间轴检查入场的任一时刻，或试换右侧配方。预览不写文件；如系统已开启减弱动效，自动显示静态版。</li>
+    <li>复制一段指令交给已有 Agent。请另行提供文稿和获准图片，提示词不会携带正文或图片。</li>
+    <li>单独播放会新开页面，从该页初始状态开始。可用目录、大字、放大操作、空格逐步推进。图谱默认展示完整讲解状态。</li>
+  </ol>
+  <p>各风格文件夹均可独立使用。请保留随附的 LICENSE、NOTICE 和第三方许可；方寸为非商业源码公开项目。</p>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

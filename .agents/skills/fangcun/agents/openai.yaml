@@ -1,6 +1,6 @@
 interface:
   display_name: "方寸｜互动演示制作"
-  short_description: "把内容做成互动网页演示，以五项需求确认品牌、风格、背景与首页开场"
-  default_prompt: "使用 $fangcun 根据我的内容制作互动演示稿，先提炼首页文字，用最多五个需求问题确认必要选择。"
+  short_description: "用文稿设计能动手的实验、拆装和连线，再做精美构图与动效，离线可玩"
+  default_prompt: "使用 $fangcun 把我的文稿做成互动网页演示。先找出值得亲手操作的内容，做出能试错、看结果和重玩的玩法，再选构图、配图与动效。保留已有互动，最多五项需求确认。"
 policy:
   allow_implicit_invocation: true

@@ -1,0 +1,50 @@
+/* 套印竞速 — two inks, an off-register disc, forward-leaning headlines. */
+:root{--paper:#f8f5e9;--fg:#1037a5;--accent:#c53510;--orange:#ff6331;--hero-weight:900;--tracking:-.06em}
+.slide:not(.prologue) .rule{background:var(--fg);height:4px}
+.eyebrow{font-size:23px;font-weight:860;letter-spacing:.04em}
+.folio{font:800 37px/1 var(--narrow);letter-spacing:0}
+.cover-copy{top:48%;width:868px}
+.cover .display{font-size:295px;line-height:.97;letter-spacing:-.035em;color:var(--fg);transform:skew(-11deg);margin:0 0 12px 29px}
+.cover h1,.chapter h2,.closing h2,.page-title{transform:skew(-9deg);width:fit-content;padding:0 15px}
+.cover h1{font-size:min(var(--hero),146px)}
+.cover .subtitle{color:var(--fg);font-weight:710;margin-top:27px}
+.cover-next{background:var(--fg);color:var(--paper);padding:18px 33px;border:none;bottom:140px}
+.cover-next:hover{background:var(--accent);color:var(--paper)}
+.cover-next span{color:var(--paper)}
+.cover .picture{top:151px;right:16px;width:1073px;height:904px}
+.picture{mix-blend-mode:multiply}
+.subject{mix-blend-mode:multiply}
+.cover .disc{display:block;width:730px;height:730px;top:95px;left:176px;border-radius:50%;background:var(--orange)}
+.cover .picture::before{content:"";position:absolute;inset:63% 0 19% 2%;background:repeating-linear-gradient(var(--orange) 0 5px,transparent 5px 25px);transform:rotate(-11deg)}
+.chapter,.process{--paper:#1137ab;--fg:#fff8e8;--accent:#ffad7f}
+.chapter .default-mark,.process .default-mark{filter:grayscale(1) invert(1)}
+.chapter .spot,.cards .spot{fill:var(--orange)}
+.chapter-no{font-size:346px;font-style:italic;color:var(--fg)}
+.chapter .visual{top:148px;height:830px;right:0;transform:skew(-8deg)}
+.chapter-tech-note{font-weight:620;width:675px}
+.cards .page-title{font-size:93px;top:231px}
+.cards .specimen{left:251px;top:485px;transform:skew(-9deg)}
+.ordinal{font-style:italic;font-size:74px}
+.plate .disc{display:block;inset:12% 0;background:var(--orange);transform:skew(-11deg)}
+.plate .subject{object-fit:contain}
+.plate .page-title{padding-left:0}
+.process .ordinal{font-size:145px;line-height:.84}
+.process .content-card{border-top-width:5px}
+.process .page-title{width:587px;top:220px;font-size:103px}
+.process .sequence:not(.film){top:213px;left:770px;gap:0;height:554px;display:flex;flex-direction:column}
+.process .sequence:not(.film) .content-card{flex:1;display:flex;align-items:center;gap:30px;padding:0;transform:skew(-8deg)}
+.process .sequence:not(.film) .content-card::after{display:none}
+.process .sequence:not(.film) .ordinal{font-size:89px;font-style:normal}
+.process .sequence:not(.film) .content-card h3{flex:0 0 256px;margin:0;font-size:48px}
+.process .sequence:not(.film) .content-card p{transform:skew(8deg);max-width:509px}
+.process:has(.film) .page-title{width:auto;font-size:80px;top:181px}
+.process .content-card p{color:var(--fg)}
+.statement{border-top:5px solid currentColor}
+.chart .metric p{font-style:italic;font-size:270px}
+.chart .track{height:35px;transform:skew(-12deg);margin-inline:6px}
+.chart .bars:has(.bar-row:nth-child(5)) .track{height:27px}
+.chart .track .fill{background:var(--fg)}
+.chart .highlight .track .fill{background:var(--orange)}
+.judge-board button{border-width:4px}
+.closing .disc{display:block;width:76%;height:76%;top:12%;left:12%;border-radius:50%;background:var(--orange)}
+.closing-copy h2{font-size:min(var(--hero),128px)}

@@ -1,0 +1,19 @@
+{
+  "id": "press",
+  "name": "套印竞速",
+  "serif": false,
+  "tag": "运动海报 · 行动提案",
+  "swatch": "#103bad",
+  "tone": "#f8f4e7",
+  "brief": "把文稿里的关键动作排成一场接力。一个钴蓝网点人物或器物朝右，背后一块橙色套印，标题用短促动词和压实黑体。让页面按起势、交接、停稳依次出场，步骤条每一项只交给下一个人一件事。大数字只呈现有出处的结果，不用循环闪烁或速度模糊。",
+  "motion": {
+    "cover": "sprint",
+    "chapter": "sprint",
+    "cards": "relay",
+    "plate": "sprint",
+    "process": "relay",
+    "chart": "scale",
+    "judgement": "settle",
+    "closing": "sprint"
+  }
+}
