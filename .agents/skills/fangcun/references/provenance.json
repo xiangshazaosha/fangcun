@@ -20,13 +20,13 @@
     },
     "assets/styles/ocean/build_deck.py": {
       "sourceSHA256": "9cc1efd447779144bb943599f1f1569d6c24b3374b5f6f1addcfbc262bba24fb",
-      "snapshotSHA256": "d375e43a5cc5a1019d4825636591f1f0fa967759f3ed78e2baa6107415ec6aba",
-      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged."
+      "snapshotSHA256": "d95968a9eddcc154eff1f82b0d2fe191a44140f533a5ddfd22b4860aefd68081",
+      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. 2026-12-26: C44: validate and compile judgement slides, verify quotes, reject closing truncation."
     },
     "assets/styles/ocean/deck.js": {
       "sourceSHA256": "5a06e3ab3fc9c7431e987378a47dd820db2b23d13903aede03783cbf75dcf11f",
-      "snapshotSHA256": "feff349d50fb49d2a84868ef8c81ce3fa1b653276fe7e470241c9e5c4dc0dd04",
-      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged."
+      "snapshotSHA256": "e74d103270fc20b6a29098d9548b1880cd9c5d1bb906be5a64d122fe0f06466c",
+      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. 2026-12-26: C44-C45: mount independent games, preserve reader state, isolate focus and fit the stage."
     },
     "assets/styles/ocean/deck.json": {
       "sourceSHA256": "b7b69cadf11628a48db66ee3ad155442ae237f351486459f8febc6c365078959",
@@ -71,12 +71,13 @@
     },
     "assets/styles/ocean/template.html": {
       "sourceSHA256": "488b8cb1a7e18c02c71bd474886a1977e5386796deb4632007807574c32b0a67",
-      "snapshotSHA256": "488b8cb1a7e18c02c71bd474886a1977e5386796deb4632007807574c32b0a67"
+      "snapshotSHA256": "5a319029d1dd01e26650014e47752b2a39aa1051b247c00625a3ead533f13d99",
+      "adaptation": "2026-12-26: C45: external viewport controls and native per-page reader."
     },
     "assets/styles/ocean/theme.css": {
       "sourceSHA256": "64de3e91e3e61b0e2b45e34adc9a42871fc81d86d770df115c7a09cb0efbb2ac",
-      "snapshotSHA256": "c64e2f31e5b80eaf2b8a27bfa1fbd365f9c8f7f5b235027fec5c92ec6bcb4836",
-      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged."
+      "snapshotSHA256": "3d4d5d75ae09832ef34c5e2b565942a7c34c0763f5b82632a820c31a8020211c",
+      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. 2026-12-26: C44-C45: game layout, large type, balanced wrapping and reserved navigation space."
     },
     "assets/styles/ocean/vendor/THREE-LICENSE.txt": {
       "sourceSHA256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
@@ -96,8 +97,8 @@
     },
     "references/code-reference.md": {
       "sourceSHA256": "d7e0789108d7fbf55eb62def383645bd6ed790dcabaf51d5bba8584215f58caf",
-      "snapshotSHA256": "f505cf34d06e170c9027102d45062f366e00cf650fd02ccf7863067fb922993a",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained."
+      "snapshotSHA256": "75d9081b4653405187cc411137d6944c7967761c6e6e872fe7a61f4ed2004c8d",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: Append C44-C46 without editing C23-C28."
     },
     "references/design-language.md": {
       "sourceSHA256": "a4eb2100b946a2bb38e25069ad47876ba2f4ce0c07b0fd0c18c0a4665b6b9be3",
@@ -110,13 +111,13 @@
     },
     "references/production-workflow.md": {
       "sourceSHA256": "d42a3884efa109e64ab8e3c606e7d3369a73d4e956b4d767090d4caf9e16ef62",
-      "snapshotSHA256": "30a490b74d9724f58d6c11b237afea18e18e39992cd0f95ce2c3ccd376ac06db",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged."
+      "snapshotSHA256": "f3388b4f3ff8ced8874d9c5fa02e89976e2897cdcbe37988a94f922edb872ae6",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44: source review, audience-safe configuration and separate private notes."
     },
     "references/qa-checklist.md": {
       "sourceSHA256": "628c72cab848ceff899b79f5847da62670394115919c7b97b5a9276561456ed9",
-      "snapshotSHA256": "cdaa0252636b28cdd89c6e48f337d8837c44614aa4046eb9e431c654d3a2ebbd",
-      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged."
+      "snapshotSHA256": "dee7b7e4c0e9591947428c6f7ac19b84aa8116fcf949d2f7f723cd37eba1b37f",
+      "adaptation": "Fangcun intake clarification: mandatory Logo choice, text-only wordmark design, particle text alternatives and custom input; original workspace unchanged. 2026-12-26: C44-C46: check quotes, layout diagnostics and reader behaviour."
     },
     "references/style-catalog.md": {
       "sourceSHA256": "ec9ebf700ddfe44fb091d109a67f622f980813d9b05427dc5cf03b393f8fa61d",
@@ -128,7 +129,8 @@
     },
     "references/styles/registry.json": {
       "sourceSHA256": "3559bcfccd6484bdd5be288afea4b7b81e4172f4581d154e4f44c5738446aa12",
-      "snapshotSHA256": "3559bcfccd6484bdd5be288afea4b7b81e4172f4581d154e4f44c5738446aa12"
+      "snapshotSHA256": "65ecbc7b9b857c705e287f16f0c84629afad4f25ae986d08b2759a17ec2bed2d",
+      "adaptation": "2026-12-26: Link the existing ocean entry to C44-C46."
     },
     "references/styles/transparent-glass.md": {
       "sourceSHA256": "d5b2fa4f09e804065ca4dc45b0a86bc755a52de55b97e48005be0a6ec8738b0c",
@@ -141,8 +143,8 @@
     },
     "scripts/new_deck.py": {
       "sourceSHA256": "9ba09386d45ff0857531627db39e16a35c7cfa45f11771c0b9118bcb1525e48b",
-      "snapshotSHA256": "449161383c93d247d588bf35c0bb7ceb64e5a1aa64ff80d43b169ed3e5c6729c",
-      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained."
+      "snapshotSHA256": "dd08d9aa9058d4485059c511e87e2fed34223768c4b6468c1bfe20517d465721",
+      "adaptation": "Portable Fangcun intake/homepage/defaults or reference-path adaptation; original workspace unchanged. Noncommercial licensing notice or delivery propagation, 2026-10-03; upstream source hash retained. Unified license 2.0 source and notice propagation; upstream source hash retained. 2026-12-26: C44: include reusable game, optional manuscript check and staged build."
     },
     "scripts/serve.py": {
       "sourceSHA256": "70beba8feb7c9b058994ace46d5fd15dbeaab4fed137f87ad95bb14062927072",
@@ -150,8 +152,8 @@
     },
     "assets/modules/judgement-game.js": {
       "sourceSHA256": "57b4617efef0c8c1dda4f16c70af0495c340b9f7c36b266955c44d69b87e71bd",
-      "snapshotSHA256": "57b4617efef0c8c1dda4f16c70af0495c340b9f7c36b266955c44d69b87e71bd",
-      "adaptation": "Original reusable Fangcun judgement-game module; user course data excluded."
+      "snapshotSHA256": "9338521e005f76264a515cdea97ede7190f35a93ef7da4566a2fd23cca536795",
+      "adaptation": "Original reusable Fangcun judgement-game module; user course data excluded. 2026-12-26: C44: topic-neutral feedback, evidence and keyboard focus."
     }
   },
   "twoToneCodeSHA256": "26428ed509ec9d470b67950a618e33dbbeba6ab7b073faaabdb0a316d433d020",

@@ -5,6 +5,8 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 
 SKILL = Path(__file__).resolve().parents[1]
 PROJECT = SKILL.parents[2]
@@ -30,6 +32,7 @@ def main():
     parser.add_argument('--particle-text')
     parser.add_argument('--homepage', choices=['particles', 'cover', 'none'])
     parser.add_argument('--config', type=Path, help='Full content config; assets relative to its parent.')
+    parser.add_argument('--manuscript', type=Path, help='Verify judgement evidence against a local UTF-8 transcript; never copy it.')
     args = parser.parse_args()
     registry = json.loads((SKILL / 'references/styles/registry.json').read_text(encoding='utf-8'))
     entry = next((s for s in registry['styles'] if s['id'] == args.style), None)
@@ -91,8 +94,44 @@ def main():
         parser.error('homepage: particles | cover | none')
     if not 1 <= len(str(config.get('particleText', 'FANGCUN')).strip()) <= 12:
         parser.error('particleText must have 1–12 characters; put full title in cover.')
+    manuscript = args.manuscript.resolve() if args.manuscript else None
+    if manuscript and (not manuscript.is_file() or any(p.samefile(manuscript) for p, _ in extras)):
+        parser.error('Provide a local manuscript separate from presentation media.')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Validate and build before publishing a directory. A typo must not block a retry.
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        draft = Path(temp) / 'deck'
+        try:
+            assemble(source, draft, extras, config)
+        except ValueError as error:
+            parser.error(str(error))
+        command = [sys.executable, str(draft / 'build_deck.py')]
+        if manuscript:
+            command.extend(['--manuscript', str(manuscript)])
+        if subprocess.run(command).returncode:
+            parser.error('Build failed; fix the input and retry with the same output path.')
+        # Windows can briefly hold the freshly executed generator open.
+        for delay in (0, .1, .3, .6):
+            if delay:
+                time.sleep(delay)
+            if output.exists() or output.is_symlink():
+                parser.error('Output exists; nothing overwritten.')
+            try:
+                draft.rename(output)
+                break
+            except PermissionError:
+                if sys.platform != 'win32' or delay == .6:
+                    parser.error('Cannot move the completed deck to the requested path. Check permissions and retry.')
+    print(output)
+
+
+def assemble(source, output, extras, config):
     shutil.copytree(source, output, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'asset-manifest.json'))
-    for origin, relative in extras:
+    shutil.copy2(SKILL / 'assets/modules/judgement-game.js', output / 'modules/judgement-game.js')
+    for origin, relative in dict.fromkeys(extras):
+        if ((output / relative).exists() and relative != Path('brand/fangcun-logo.svg')) or relative.as_posix().lower() in {
+                'index.html', 'readme.md', '启动演示.bat', 'serve.py', 'license', 'notice'}:
+            raise ValueError(f'Asset conflicts with a runtime file: {relative}')
         (output / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(origin, output / relative)
     (output / 'deck.json').write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -113,7 +152,11 @@ def main():
 单击/空格/PageDown/滚轮逐步推进，方向键切页，Home/End 首尾；控件操作不翻页。
 粒子开场：鼠标弯曲、点击散开、聚合后进入；右下角可以跳过。封面用按钮进入。
 普通海洋页水面点击既起波也推进，船模仅在明确选择时展示，左右浏览无悬停抬起。
-重新进入页面重置推进步骤；实验页应另设重置按钮。?page=0 为第一页。
+重新进入页面重置推进步骤。页脚从 1 计数，链接 ?page=0 为第一页。
+底栏可逐项推进或打开本页大字，Esc 退出大字。判断页可放大答题；提交后查看依据和解释，
+切页保留本轮，重新开始或刷新清空，不保存到服务器。底栏可直接离开本页。
+使用原文校对过的稿件，改写后需另用 python build_deck.py --manuscript <原文路径> 复核，
+普通重建只校验题库和引用关系。不要把私人原稿放入此服务目录或发布包。
 
 homepage=particles/cover/none 分别为粒子开场/简洁封面/直接正文；粒子短词 1–12 字符。
 logo 为空字符串是不放标志。background=none/ocean/video，video 需相对路径 video 和 poster。
@@ -124,8 +167,6 @@ logo 为空字符串是不放标志。background=none/ocean/video，video 需相
 对外分发或供人联网使用须公开涵盖部分的匹配版本对应源码，保留同一许可及 NOTICE。
 源码包括本包内生成器/模板/脚本及其受限改动；独立客户内容、密钥和日志不用也不得因此公开。
 ''', encoding='utf-8')
-    subprocess.run([sys.executable, str(output / 'build_deck.py')], check=True)
-    print(output)
 
 
 if __name__ == '__main__':

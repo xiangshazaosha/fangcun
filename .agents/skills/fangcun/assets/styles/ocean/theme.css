@@ -41,3 +41,53 @@
 .opening-skip:focus-visible{outline:4px solid #087f99;outline-offset:6px}
 .opening-hint{right:300px;bottom:100px}
 @media print{.opening-skip{display:none!important}}
+
+/* Balance short titles without shrinking them or changing the stage grid. */
+.slide :is(h1,h2,h3),[data-choice-text],#reader h2{text-wrap:balance}
+.slide.light .closing-line{color:#08785f}
+.slide.light :is(.eyebrow,.card-number,.chapter-copy p,.closing-actions span){color:#096f85}
+
+/* C44: fixed-stage practice. The explanation and quoted evidence are live text. */
+.slide .judge-board{position:absolute;inset:242px 86px 100px;display:grid;grid-template-rows:54px 124px 198px 232px 82px;align-content:space-between}
+.judge-board{overflow-wrap:anywhere}
+.judge-board [data-layout-box=status],.judge-board [data-layout-box=actions]{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.judge-board [data-layout-box=status]{font-size:24px;color:#166574;border-top:2px solid #abd6dd}
+.judge-board h3{margin:0;font-size:42px;line-height:1.35;display:flex;align-items:center}
+.judge-board [data-layout-box=options]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.judge-board button,.deck-controls button,#reader button{font:inherit;cursor:pointer}
+.judge-board button{border:2px solid #8fbcc6;color:var(--ink);background:#fff;border-radius:24px;padding:14px 36px;font-size:26px;font-weight:700}
+.judge-board button[data-choice]{display:flex;align-items:center;gap:24px;text-align:left;line-height:1.45;padding:20px 30px;font-size:31px}
+[data-choice] b{color:#09667a;font-size:1.25em}
+.judge-board [data-choice]:enabled:hover{border-color:#087f99;background:#e1f8fa}
+.judge-board [data-choice].correct{border-color:#057860;background:#dbf9ed}
+.judge-board [data-choice].incorrect{border-color:#ad4934;background:#ffede6}
+.judge-board [data-layout-box=feedback]{padding:26px 38px;background:#103747;border-radius:24px;color:white;font-size:26px;line-height:1.5}
+.judge-board [data-game=feedback-title]{color:#9ae8c9}
+.judge-board [data-game=evidence]{font-size:.88em;color:#c4edf1}
+.judge-board p{margin:10px 0 0}
+.judge-board [data-game=next]{background:#09667a;color:white;border-color:#09667a}
+.judge-board [data-game=next]:disabled{opacity:.56;cursor:default}
+.judge-board[data-game-state=finished] [data-layout-box=options],.judge-board button[hidden]{display:none}
+.judge-board[data-game-state=finished] [data-layout-box=feedback]{grid-row:3/5;display:grid;align-content:center;font-size:36px}
+.judge-board button:focus-visible,.deck-controls button:focus-visible,#reader button:focus-visible{outline:4px solid #09667a;outline-offset:4px}
+
+/* C45: real viewport space for navigation, not a scaled overlay. */
+@media screen{
+  .deck-controls{bottom:0;width:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;background:#f8fcfd;border-top:1px solid #c7e1e6;padding:8px 4px calc(8px + env(safe-area-inset-bottom));font-size:15px;font-weight:650}
+}
+.deck-controls button,#reader header button,#showMore{border:1px solid #abcdd4;border-radius:10px;color:var(--ink);background:white;min-height:44px;padding:0 12px}
+.deck-controls button:disabled{color:#54747f;background:transparent;cursor:default}
+.deck-controls #advance:enabled,#showMore{color:white;background:#09667a;border-color:#09667a}
+#locationLabel{padding:0 6px;color:#365965;font-variant-numeric:tabular-nums}
+#reader{width:min(42rem,96vw);max-height:92%;padding:0 20px 24px;border:none;border-radius:20px;background:#f8fcfd;color:var(--ink);font-size:1.15rem;line-height:1.6;overflow-wrap:anywhere;overscroll-behavior:contain}
+#reader::backdrop{background:rgba(7,35,48,.7)}
+#reader header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}
+#reader header button{flex-shrink:0;font-size:1rem}
+#reader h2{font-size:1.35em;line-height:1.35;margin:0}
+#reader h3{font-size:1.1em;margin:1em 0 .6em}
+#reader [data-layout-box=status]{font-size:.84em;flex-wrap:wrap;gap:.25em;padding-top:.5em}
+#reader [data-layout-box=options]{grid-template-columns:1fr;gap:.5em}
+#reader [data-layout-box=feedback]{margin:1em 0;padding:1em;border-radius:14px;font-size:1em}
+#reader [data-layout-box=actions]{flex-wrap:wrap;gap:.4em}
+#reader .judge-board button{min-height:46px;border-radius:12px;font-size:1em;padding:.6em;gap:1em}
+@media print{#reader{display:none!important}}

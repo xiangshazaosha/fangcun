@@ -1,0 +1,25 @@
+{
+  "title": "看懂阅览室的两次观察",
+  "homepage": "cover",
+  "background": "none",
+  "slides": [
+    {"type": "cover", "eyebrow": "校刊编辑课", "title": "两次数座位，能写出什么新闻？", "subtitle": "为校刊选一条经得起核对的标题。"},
+    {"type": "cards", "title": "观察员在周一数了两次座位", "items": [
+      {"title": "上午", "evidenceId": "am", "body": "周一 10 点，阅览室 40 个座位中有 12 个有人使用。"},
+      {"title": "下午", "evidenceId": "pm", "body": "周一 16 点，40 个座位中有 30 个有人使用。"},
+      {"title": "记录方法", "evidenceId": "method", "body": "两次观察都只数了有人使用的座位，没有登记读者身份。"}
+    ]},
+    {"type": "judgement", "title": "校刊审稿：哪种说法站得住？", "questions": [
+      {"id": "headline", "topic": "选择标题", "prompt": "根据下午的观察，哪条标题准确？",
+       "options": ["每天都有三成座位空着", "周一 16 点，阅览室上座率为 75%", "下午读者平均停留三小时"],
+       "answer": 1, "explanation": "30 除以 40 等于 75%。这次观察只能说明当时的情况，不能推出每天的规律或停留时间。", "evidenceId": "pm"},
+      {"id": "count", "topic": "识别重复计数", "prompt": "编辑想写「这一天来了 42 位不同的读者」。如何处理？",
+       "options": ["删掉人数推断，分别列出两次观察", "直接相加，保留 42 人", "只取较大值，改成 30 人"],
+       "answer": 0, "explanation": "两次观察可能数到了同一批人，也可能漏掉了其他时段的读者。两次座位数不能换算成全天人数。", "evidenceId": "method"}
+    ]},
+    {"type": "closing", "eyebrow": "付印前", "title": "先分清数的是什么", "items": [
+      {"title": "对象", "body": "座位还是读者？"},
+      {"title": "时间", "body": "某一刻还是全天？"}
+    ], "conclusion": "让标题只说记录能证明的事。"}
+  ]
+}

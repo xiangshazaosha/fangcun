@@ -18,6 +18,7 @@
 | cover | 左侧完整题名，右下进入按钮；水面只互动 |
 | chapter | 大章节号/章节名、右侧目标；明确选择时加载主体 |
 | cards/process | 玻璃网格、逐项显示、当前高亮、结论 |
+| judgement | 从题库作答，显示解析和前页依据；浅色实底保障阅读，底栏可放大答题 [代码 C44、C45] |
 | closing | 左结论、右局部海洋斜分隔，正文不挤进右景 |
 
 普通内容页水面点击起波**同时推进**，不要 return 截断；控件和模型事件优先。隐藏 iframe 停止绘制；模型保留 alpha 命中、邻近图预取、逐帧缓动，不加悬停抬起。[代码 C30—C32]
@@ -41,5 +42,7 @@ python .agents/skills/fangcun/scripts/new_deck.py --style ocean --output decks/m
 ```
 
 默认无背景/无模型；用户明确要实时海洋才加 `--background ocean`。目标存在就拒绝覆盖。修改独立目录 deck.json 后运行 build_deck.py，再 serve.py。[代码 C35、C38]
+
+默认骨架不替用户出题。按 [代码 C44](../code-reference.md#c44原文核对与判断页) 写本课的判断页，按 C45 检查大字操作，按 C46 用报告定位密集文案。页面不能靠缩小字号来通过检查。
 
 来源与适配指纹：[../provenance.json](../provenance.json)；分类：[registry.json](registry.json)；资源限制：运行包 ASSETS.md 与仓库 docs/assets-and-rights.md。可运行不代表任意公开商用许可。

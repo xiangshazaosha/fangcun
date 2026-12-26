@@ -34,13 +34,13 @@ Logo、背景和粒子开场三项必须预留预算，不能让样页确认等�
 ## 制作流程（按需读，不全量加载）
 
 - **开工**：读 [intake.md](references/intake.md)，记录确认值、默认值及首页提炼依据。用户明确要保留原稿时优先读取其生成源，不能偷偷套新模板。
-- **内容底稿与故事板**：读 [production-workflow.md](references/production-workflow.md)。区分原始事实、可见文案与交互设计；不捏造业务结论。
+- **内容底稿与故事板**：读 [production-workflow.md](references/production-workflow.md)。先核对文稿、图表和截图，再区分原始事实、可见文案与交互设计。海洋风需要判断练习时，用前页可公开的短引文作依据，已有 UTF-8 原文可用 `--manuscript` 逐字校对，不把附件、私人底稿或内部批注打进播放目录。[代码 C44]
 - **风格**：读 [style-catalog.md](references/style-catalog.md)，只读所选风格文档。海洋风有启动包；透明玻璃、双色风是已内化的设计规范，不冒称已有完整模板。无偏好先给三种真实首页样页，选定后扩展。
 - **首页效果**：读 [homepage.md](references/homepage.md)。粒子词是内容关键词，不是自动替用户编造的品牌缩写。完整题名放标题区，确认短词后再生成。
 - **舞台与工程**：读 [fixed-stage.md](references/fixed-stage.md)，完整包含 [viewport-base.css](references/viewport-base.css)。已内化 frontend-slides 固定舞台规则，无全局第三方 skill 依赖。
 - **互动玩法（必做）**：读 [interaction-patterns.md](references/interaction-patterns.md)，在整份故事板中挑选适合的知识点，至少实现一个有实质选择、后果反馈和可重玩的互动游戏；长培训稿分布多个玩法，不靠一个答题页充数。切换卡片、动画和下一步按钮只是基础交互，不算足够有趣。可用判断挑战、任务分支、搭建/排序、证据搜集或参数挑战；不强塞无关游戏。二维物理实验优先官方 Matter.js。[代码 C41]
 - **实现**：所有可复用代码规则统一查 [code-reference.md](references/code-reference.md)。使用 `scripts/new_deck.py` 建独立 `decks/<topic-slug>/`，不覆盖既有稿件。有生成器时修改源再生成，不只改 HTML。
-- **验收交付**：读 [qa-checklist.md](references/qa-checklist.md)，启动独立本地 HTTP 服务，实测与截图检查；通过后打开给用户验收。最后才问“要不要部署包？”；需要时包含启动脚本、依赖及 README。[代码 C15、C18、C36]
+- **验收交付**：读 [qa-checklist.md](references/qa-checklist.md)，启动独立本地 HTTP 服务；按报告字段拆页、重建并重测，每次检查截图，尤其是长标题、判断解析和手机大字。通过后打开给制作用户验收。最后才问“要不要部署包？”；需要时包含启动脚本、依赖及 README。[代码 C15、C18、C36、C45、C46]
 - **经验回收**：用户确认新风格后按 [style-extraction.md](references/style-extraction.md) 提炼，追加 registry 和代码编号，不覆盖旧风格。
 
 ## 必须守住的经验

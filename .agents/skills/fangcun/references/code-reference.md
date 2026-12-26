@@ -719,3 +719,24 @@ function setDuoMode(slide, mode){
 ## C43｜非商业许可的可移植交付
 
 许可及范围维护源为仓库根 LICENSE/NOTICE，skill 中两文件为逐字相同的发行副本，由 scripts/check_project.py 检查一致性。new_deck.py 与 export_background.py 复制两文件进导出包并在 README 标明条件；背景 manifest 包含两者指纹。自有受保护部分采用统一许可 2.0，对外分发/联网提供须保留同许可并公开匹配版本的对应源码，提供期间及结束后三年可获取；私下改版不强制公开。客户独立内容、秘密和日志排除。字体 OFL、Three.js MIT、frontend-slides 原有 MIT 继续独立保留，旧版有效授权不撤回。商用需另行书面授权；不声称思想、独立实现或 AI 图片均具有独占版权。
+
+## C44｜原文核对与判断页
+
+海洋风运行源：`scripts/new_deck.py` 复制 C41 的单一模块，`assets/styles/ocean/build_deck.py` 校验和编译，`deck.js` 按页独立挂载。既有六类页和 C41 的手工接口仍可用；默认骨架不含替用户编造的练习。按现有 `--config` 写 `slides`：
+
+- `cards` 或 `process` 的一项可加全稿唯一的 `evidenceId`，如 `hours`。将该项 `body` 写成可展示的短原句。正文每页 1–4 项，`closing` 最多 3 项；超出须拆页，不静默丢弃。
+- 后页 `type: "judgement"`，给出 `title`、非空 `questions`，可设布尔 `randomize`（默认 false；此页每轮走完全部题）。每题需页内唯一字符串 `id`、知识点 `topic`、问题 `prompt`、三个互异的文本 `options`、正确项下标 `answer`（整数 0–2）和非空解析 `explanation`。题目用 `evidenceId` 指向前述项；作答后带出原句和过滤首页后的实际页码。无引用的独立练习也能运行。
+- 有可核验原文时，在创建或重建命令上加 `--manuscript <文件>`。只读本地 UTF-8（可带 BOM）纯文本/Markdown 原文；要求至少一张判断页、每题都有引用、每个带标识的卡片正文能连续匹配原稿。只归一化空白，不解析 Markdown 或 OCR；数字相邻时不截取局部数字。失败时改正引用或拆分原句，不用删除校验参数来掩盖问题。**不验证推理、单位含义或题目正确性**，仍须核对前后文与原图。
+- 原稿不会作为输入文件复制到新目录；`deck.json`、题目答案和卡片原句均随包可读，不是保密考试。普通重建只校验结构与引用；每次需校对原文都显式传参。不要在服务目录放私人材料。新建失败不会占用输出路径，不覆盖旧稿。仓库合成样例：`tests/fixtures/reading-room.json`、同名 `.md`。
+
+## C45｜舞台外的阅读与答题
+
+运行源：`assets/styles/ocean/template.html`、`deck.js`、`theme.css`。C42 底栏据实占高，不缩小触控按钮；页脚从 1 计数，`?page=` 仍从 0 开始。只对短标题等渐进使用均衡换行，不改变字号和固定舞台。非当前页与待揭示项同步 inert 和 aria-hidden；普通演示键不拦截组合键、输入法和控件。
+
+底栏可打开原生对话框查看本页大字（粒子开场提供跳过），只取已揭示文案，可继续逐项。判断页把同一个答题区域移入对话框，用完归位，不复制监听器或答案状态。关闭/Esc 还焦点；控件区 Esc 返回舞台。题目提交锁定，文字解释并可重玩；切页保留，重玩或刷新清空。业务自定义组件应另做可读版和键盘路径。
+
+## C46｜实测排版与修订循环
+
+仓库根 `scripts/qa_deck.cjs` 调用 `scripts/measure_layout.cjs`，验证 C18/C36。字体就绪、逐项动画稳定后在三个视口逐页检查；用文字范围、滚动尺寸和已知内容区域矩形交叉核对。失败退出非零，`.qa/<稿名>/report.json` 中 `layout` 指出原配置 `slide` 下标、实际 `page` 下标（均从 0 开始）、视口、阶段、字段、必要时题号及截图文件。例：`slide: 3` 配 `items[1].body` 表示改 `slides[3].items[1].body`。
+
+先看截图，再改配置/模板或拆页、重建、重跑。题目有溢出就缩短或拆开场景，保持证据原意。检测只覆盖已知内容容器，不推断素材语义、动景对比度、任意自定义布局或真实读屏体验。完整回归入口：`python tests/browser_regression.py`；仅在本地处理 QA 截图和报告。

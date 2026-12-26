@@ -10,4 +10,17 @@
 <body><div class="deck-viewport"><main class="deck-stage" id="deckStage">
 <!-- BACKGROUND -->
 <!-- SLIDES -->
-</main></div><script type="module" src="./deck.js"></script></body></html>
+</main></div>
+<nav class="deck-controls" aria-label="演示控制">
+  <button id="back">上一页</button>
+  <span id="locationLabel" aria-live="polite" aria-atomic="true"></span>
+  <button id="readPage" aria-haspopup="dialog">本页大字</button>
+  <button id="advance">下一页</button>
+</nav>
+<dialog id="reader" data-interactive aria-labelledby="readerTitle">
+  <header><h2 id="readerTitle" tabindex="-1" autofocus></h2><button id="closeReader">关闭</button></header>
+  <div id="readerBody"></div>
+  <button id="showMore">显示下一项</button>
+</dialog>
+<!-- GAME -->
+<script type="module" src="./deck.js"></script></body></html>

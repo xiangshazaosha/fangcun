@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
+const measureLayout = require('./measure_layout.cjs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
@@ -30,16 +31,17 @@ async function server() {
 (async () => {
   const { child, url } = await server();
   let browser;
-  const report = { deck: path.basename(deck), errors: [], screenshots: [], checks: {}, passed: false };
+  const report = { deck: path.basename(deck), errors: [], layout: [], screenshots: [], checks: {}, passed: false };
   try {
     browser = await chromium.launch({ headless: true,
       ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {}),
       args: ['--use-angle=swiftshader'] });
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block', hasTouch: true });
     page.on('pageerror', e => report.errors.push(e.message));
+    page.on('console', msg => { if (msg.type() === 'error') report.errors.push(msg.text()); });
     page.on('response', r => { if (r.status() >= 400) report.errors.push(r.status() + ' ' + r.url()); });
     const origin = new URL(url).origin;
-    await page.route('**/*', route => {
+    await page.context().route('**/*', route => {
       const requested = route.request().url();
       if (requested.startsWith(origin + '/') || requested.startsWith('data:')) return route.continue();
       report.errors.push('External dependency ' + requested);
@@ -47,19 +49,112 @@ async function server() {
     });
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => window.YanDeck);
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => Promise.race([document.fonts.ready.then(() => true),
+      new Promise((_, reject) => setTimeout(() => reject(Error('Font readiness timeout')), 15000))]));
     const count = await page.locator('.slide').count();
     assert(count > 0);
-    assert(!await page.locator('body').innerText().then(s => /CSSC|中国船舶集团/.test(s)));
+    assert(!await page.locator('.deck-stage').textContent().then(s => /CSSC|中国船舶集团/.test(s)));
     async function screenshot(name) {
       await page.screenshot({ path: path.join(out, name) });
       report.screenshots.push(name);
     }
-    for (let i = 0; i < count; i++) {
-      await page.evaluate(index => YanDeck.goTo(index, true), i);
-      await page.waitForTimeout(450);
-      assert.equal(await page.locator('.slide.active').count(), 1);
-      await screenshot(`page-${i}-720.png`);
+    const active = page.locator('.slide.active');
+    const enhanced = await page.locator('#readPage').count() > 0;
+    const contentIndex = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.querySelector('[data-build]')));
+    const go = (i, complete = true) => page.evaluate(([i, complete]) => YanDeck.goTo(i, complete), [i, complete]);
+    async function inspect(state, name) {
+      const issues = await page.evaluate(measureLayout);
+      const sourceIndex = await active.getAttribute('data-source-index');
+      for (const issue of issues) {
+        report.layout.push({ slide: Number(sourceIndex ?? state.page), ...state, ...issue, screenshot: name });
+      }
+      if (issues.length || state.phase === 'slide' || state.question === 0 || state.phase === 'finished') {
+        await screenshot(name);
+      }
+    }
+    async function exerciseGame(state) {
+      const board = active.locator('[data-judgement]');
+      const { questions } = JSON.parse(await board.getAttribute('data-judgement'));
+      const next = board.locator('[data-game=next]'), reset = board.locator('[data-game=reset]');
+      const prefix = `game-${state.page}-${state.viewport}`;
+      const seen = new Set();
+      for (let round = 0; round < questions.length; round++) {
+        const question = Number(await board.getAttribute('data-question-index'));
+        const q = questions[question];
+        assert(!seen.has(question));
+        seen.add(question);
+        assert(await next.isDisabled());
+        assert.equal(await board.getAttribute('data-game-state'), 'question');
+        assert.equal(await board.locator('[data-game=evidence]').textContent(), '');
+        if (round) await inspect({ ...state, phase: 'question', question }, `${prefix}-q${question}.png`);
+        const wrong = board.locator('[data-choice]').nth((q.answer + 1) % 3);
+        await wrong.press('Enter');
+        assert.equal(await board.locator('[data-choice]:disabled').count(), 3);
+        assert(await next.evaluate(el => el === document.activeElement));
+        assert.equal(await board.locator('[data-game=feedback]').textContent(), q.explanation);
+        assert.equal(await board.locator('[data-game=evidence]').textContent(), q.evidence ? '依据 · ' + q.evidence : '');
+        await inspect({ ...state, phase: 'answered', question }, `${prefix}-feedback${question}.png`);
+        await page.keyboard.press('Space');
+        assert.equal(await page.evaluate(() => YanDeck.state().page), state.page);
+      }
+      assert.equal(await board.getAttribute('data-game-state'), 'finished');
+      assert((await board.locator('[data-game=status]').textContent()).includes(` 0 / ${questions.length} `));
+      await inspect({ ...state, phase: 'finished' }, `${prefix}-result.png`);
+      await reset.click();
+      assert.equal(await board.getAttribute('data-game-state'), 'question');
+      if (page.viewportSize().width === 390) {
+        await page.locator('#readPage').tap();
+        const dialog = page.locator('#reader[open]');
+        assert(await dialog.isVisible());
+        const correct = questions[Number(await dialog.locator('.judge-board').getAttribute('data-question-index'))].answer;
+        const target = dialog.locator('[data-choice]').nth(correct);
+        assert((await target.boundingBox()).height >= 44);
+        assert(await dialog.evaluate(e => e.scrollWidth <= e.clientWidth + 1));
+        await target.tap();
+        await screenshot(`${prefix}-reader.png`);
+        await page.keyboard.press('Escape');
+        assert(await page.locator('#readPage').evaluate(el => el === document.activeElement));
+        assert((await board.locator('[data-game=status]').textContent()).includes('已答对 1 题'));
+        if (count > 1) {
+          const other = state.page > 0 ? state.page - 1 : state.page + 1;
+          await go(other);
+          await go(state.page);
+          assert.equal(await board.getAttribute('data-game-state'), 'answered');
+          assert((await board.locator('[data-game=status]').textContent()).includes('已答对 1 题'));
+        }
+        await reset.click();
+        report.checks.readerGame = true;
+      }
+      report.checks.gameRounds = (report.checks.gameRounds || 0) + questions.length;
+    }
+    report.checks.layouts = 0;
+    for (const [width, height] of [[1920, 1080], [390, 844], [1280, 720]]) {
+      await page.setViewportSize({ width, height });
+      for (let i = 0; i < count; i++) {
+        await go(i);
+        await page.evaluate(async () => {
+          const s = document.querySelector('.slide.active');
+          s.getBoundingClientRect();
+          await Promise.allSettled([...s.querySelectorAll('[data-build]')].flatMap(el => el.getAnimations()
+            .filter(a => a instanceof CSSTransition).map(a => a.finished)));
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+        assert.equal(await active.count(), 1);
+        assert.equal(await page.evaluate(() => YanDeck.state().page), i);
+        const rect = await page.locator('#deckStage').boundingBox();
+        const limit = enhanced ? (await page.locator('.deck-controls').boundingBox()).y : height;
+        assert(Math.abs(rect.width / rect.height - 16 / 9) < .001);
+        assert(rect.x >= -1 && rect.y >= -1 && rect.x + rect.width <= width + 1 && rect.y + rect.height <= limit + 1);
+        if (enhanced) {
+          assert.equal(await page.locator('.slide:not(.active):not([inert]),.slide.active[inert]').count(), 0);
+          assert(await page.locator('.deck-controls').evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+        }
+        const state = { page: i, viewport: `${width}x${height}` };
+        await inspect({ ...state, phase: 'slide' }, `page-${i}-${height}.png`);
+        report.checks.layouts++;
+        if (i === contentIndex) await screenshot(`stage-${width}x${height}.png`);
+        if (await active.locator('[data-judgement]').count()) await exerciseGame(state);
+      }
     }
     const prologue = await page.locator('.slide.prologue').count();
     if (prologue) {
@@ -68,7 +163,7 @@ async function server() {
       const frame = page.frames().find(f => f.url().includes('/media/particles/'));
       assert(frame);
       const config = JSON.parse(fs.readFileSync(path.join(deck, 'deck.json'), 'utf8'));
-      assert.equal(await frame.evaluate(() => YanDeckParticles.state().text), config.particleText);
+      assert.equal(await frame.evaluate(() => YanDeckParticles.state().text), String(config.particleText ?? 'FANGCUN').trim());
       assert.equal(await page.evaluate(() => YanDeck.state().page), 0); // initial assembly must not advance
       await screenshot('particle-ready.png');
       await frame.locator('canvas').click();
@@ -79,13 +174,41 @@ async function server() {
       assert.equal(await page.evaluate(() => YanDeck.state().page), 1);
       report.checks.skip = true;
     }
-    const contentIndex = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.querySelector('[data-build]')));
     if (contentIndex >= 0) {
-      await page.evaluate(index => YanDeck.goTo(index), contentIndex);
-      await page.mouse.click(1170, 80);
+      await go(contentIndex, false);
+      const steps = await active.locator('[data-build]').count();
+      if (enhanced) {
+        assert.equal(await active.locator('[data-build][inert][aria-hidden=true]').count(), steps);
+        assert(await active.locator('[data-build]').first().evaluate(el => {
+          const b = document.createElement('button');
+          el.append(b);
+          b.focus();
+          const isolated = document.activeElement !== b;
+          b.remove();
+          return isolated;
+        }));
+        await page.keyboard.press('Control+End');
+        assert.equal(await page.evaluate(() => YanDeck.state().page), contentIndex);
+      }
+      await active.click({ position: { x: 10, y: 10 } });
       assert.equal(await page.evaluate(() => YanDeck.state().step), 1);
-      await page.keyboard.press('Space');
-      assert.equal(await page.evaluate(() => YanDeck.state().step), 2);
+      if (enhanced) {
+        assert.equal(await active.locator('[data-build]:not([inert])[aria-hidden=false]').count(), 1);
+        await page.locator('#readPage').click();
+        assert.equal(await page.locator('#showMore').isVisible(), steps > 1);
+        if (steps > 1) {
+          await page.locator('#showMore').press('Enter');
+          assert.equal(await page.evaluate(() => YanDeck.state().step), 2);
+        }
+        await page.keyboard.press('Escape');
+        await page.keyboard.press('Escape');
+      }
+      if (steps > 1) {
+        await go(contentIndex, false);
+        await page.keyboard.press('PageDown');
+        await page.keyboard.press('Space');
+        assert.equal(await page.evaluate(() => YanDeck.state().step), 2);
+      }
       const before = await page.evaluate(() => YanDeck.state());
       await page.evaluate(() => {
         const button = document.createElement('button');
@@ -97,22 +220,14 @@ async function server() {
       assert.deepEqual(await page.evaluate(() => YanDeck.state()), before);
       await page.locator('#qaControl').evaluate(e => e.remove());
       report.checks.stepAndControlIsolation = true;
-      await page.evaluate(index => YanDeck.goTo(index, true), contentIndex);
-      for (const [width, height] of [[1920, 1080], [1280, 720], [390, 844]]) {
-        await page.setViewportSize({ width, height });
-        await page.waitForTimeout(200);
-        const rect = await page.locator('#deckStage').boundingBox();
-        assert(Math.abs(rect.width / rect.height - 16 / 9) < .001);
-        await screenshot(`stage-${width}x${height}.png`);
-      }
     }
-    if (await page.locator('#globalOcean').count()) {
+    if (await page.locator('.slide[data-background=ocean]').count()) {
       const oceanIndex = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.dataset.background === 'ocean'));
       await page.evaluate(index => YanDeck.goTo(index), oceanIndex);
       await page.waitForFunction(() => globalOcean.contentWindow.OceanBackground?.state().length === 3, null, { timeout: 120000 });
       report.checks.threeFish = true;
     }
-    if (await page.locator('.global-video').count()) {
+    if (await page.locator('.slide[data-background=video]').count()) {
       const videoIndex = await page.evaluate(() => [...document.querySelectorAll('.slide')].findIndex(s => s.dataset.background === 'video'));
       await page.evaluate(index => YanDeck.goTo(index), videoIndex);
       await page.waitForFunction(() => document.querySelector('.global-video').readyState >= 2 && document.querySelector('.global-video').videoWidth > 0);
@@ -127,7 +242,12 @@ async function server() {
       report.checks.carrierLoadedNoLift = true;
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload({ waitUntil: 'networkidle' });
+    for (const [index, expected] of [[count-1, count-1], [count+1, 0]]) {
+      await page.goto(url + '?page=' + index, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => window.YanDeck);
+      assert.equal(await page.evaluate(() => YanDeck.state().page), expected);
+    }
+    report.checks.deepLinks = true;
     await page.waitForFunction(() => window.YanDeck);
     await page.keyboard.press('End');
     assert.equal(await page.evaluate(() => YanDeck.state().page), count - 1);
@@ -135,7 +255,11 @@ async function server() {
     report.checks.reducedKeyboard = true;
     report.checks.pageCount = count;
     assert.deepEqual(report.errors, []);
+    assert.equal(report.layout.length, 0, 'Layout defects: see report.json. Split or edit the indicated slide, then rebuild.');
     report.passed = true;
+  } catch (error) {
+    report.failure = error.message;
+    throw error;
   } finally {
     if (browser) await browser.close();
     child.kill();
